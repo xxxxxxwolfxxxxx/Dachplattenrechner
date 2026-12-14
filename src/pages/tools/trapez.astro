@@ -5,14 +5,17 @@ import AdUnit from '../../components/AdUnit.astro';
 ---
 
 <ToolLayout
-  title="Trapez – Trapezplatten berechnen"
-  description="Berechnen Sie Trapezbleche für trapezförmige Dachflächen. Ideal für Pultdächer, Mansarden und asymmetrische Dachformen mit Schnittliste."
+  title="Trapezblech berechnen für trapezförmige Dachflächen"
+  description="Wie viel Trapezblech brauche ich? Obere und untere Breite und Höhe eingeben: Anzahl der Bleche, Schnittliste und Anrissplan für Pultdach, Walmseite, Mansarde und Gaube."
   keywords="Trapezblech Pultdach berechnen, Dachblech Trapez, Mansarddach Blech, Profilblech Pultdach, Trapezprofil Schnittliste, Blechdach Pultdach, Lichtplatte Pultdach, Dacheindeckung Trapez, Dachblech kaufen"
   navTitle="Trapez"
   backHref="/tools/dachformen/"
   backLabel="← Dachformen"
   background="url('/images/trapez.png')"
 >
+  <h1 class="tool-h1">Trapezblech berechnen für trapezförmige Dachflächen</h1>
+  <p class="tool-lead">Wie viel Trapezblech brauche ich für eine schräge Dachfläche? Gib obere Breite, untere Breite und Höhe ein. Der Rechner ermittelt die Anzahl der Bleche, eine Schnittliste mit allen Längen und den Anrissplan.</p>
+
   <InfoBox title="Wann verwende ich diesen Rechner?" icon="📐">
     <p>Dieser Rechner eignet sich für <strong>trapezförmige Dachflächen</strong> wie:</p>
     <ul>
@@ -218,6 +221,17 @@ import AdUnit from '../../components/AdUnit.astro';
 </ToolLayout>
 
 <style>
+  .tool-h1 {
+    color: var(--accent-blue);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem);
+    margin: 0 0 12px;
+  }
+  .tool-lead {
+    color: var(--text-secondary);
+    margin: 0 0 24px;
+    line-height: 1.6;
+  }
+
   .info-box {
     background: rgba(14, 165, 233, 0.1);
     border-left: 4px solid var(--accent-blue);
