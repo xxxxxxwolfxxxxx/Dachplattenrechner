@@ -51,5 +51,7 @@ export const config = {
     '/tools/dacheindeckung-gewicht',
     '/tools/dachneigung/',
     '/tools/dachneigung',
+    '/tools/rechteck/',
+    '/tools/rechteck',
   ],
 };

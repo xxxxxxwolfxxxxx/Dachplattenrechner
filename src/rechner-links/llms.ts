@@ -34,7 +34,6 @@ function rechnerAbschnitt(r: RechnerLink): string {
 
 const WEITERE_SEITEN: readonly { titel: string; pfad: string; text: string }[] = [
   { titel: 'Trapezblech berechnen', pfad: '/tools/trapez/', text: 'Platten für ein trapezförmiges Dach' },
-  { titel: 'Rechteckdach', pfad: '/tools/rechteck/', text: 'Platten für ein Rechteckdach' },
   { titel: 'Lattenrechner', pfad: '/tools/lattenrechner/', text: 'Dachlatten und Konterlatten' },
   { titel: 'PV-Rechner', pfad: '/tools/pv-rechner/', text: 'Solarmodule auf der Dachfläche' },
   { titel: 'Verschnitt-Optimierung', pfad: '/tools/verschnitt-optimierung/', text: 'Zuschnitt aus Lagerlängen' },

@@ -1,0 +1,3258 @@
+[
+ {
+  "eingabe": {
+   "breite": 10,
+   "hoehe": 8,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.00",
+     "positionBis": "2.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.00",
+     "positionBis": "3.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "3.00",
+     "positionBis": "4.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "4.00",
+     "positionBis": "5.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "5.00",
+     "positionBis": "6.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "6.00",
+     "positionBis": "7.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonLinks": "7.00",
+     "positionBis": "8.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonLinks": "8.00",
+     "positionBis": "9.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonLinks": "9.00",
+     "positionBis": "10.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 10
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 10,
+   "hoehe": 8,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "8.95",
+     "positionBis": "10.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.00",
+     "positionVonLinks": "7.95",
+     "positionBis": "9.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.00",
+     "positionVonLinks": "6.95",
+     "positionBis": "8.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "3.00",
+     "positionVonLinks": "5.95",
+     "positionBis": "7.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "4.00",
+     "positionVonLinks": "4.95",
+     "positionBis": "6.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "5.00",
+     "positionVonLinks": "3.95",
+     "positionBis": "5.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "6.00",
+     "positionVonLinks": "2.95",
+     "positionBis": "4.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonRechts": "7.00",
+     "positionVonLinks": "1.95",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonRechts": "8.00",
+     "positionVonLinks": "0.95",
+     "positionBis": "2.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonRechts": "9.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 10
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 10,
+   "hoehe": 8,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.03",
+     "positionBis": "2.13",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.07",
+     "positionBis": "3.17",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "3.10",
+     "positionBis": "4.21",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "4.14",
+     "positionBis": "5.24",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "5.17",
+     "positionBis": "6.28",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "6.21",
+     "positionBis": "7.31",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonLinks": "7.24",
+     "positionBis": "8.34",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonLinks": "8.28",
+     "positionBis": "9.38",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonLinks": "9.31",
+     "positionBis": "10.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 10
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 10,
+   "hoehe": 8,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "8.90",
+     "positionBis": "10.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.03",
+     "positionVonLinks": "7.87",
+     "positionBis": "8.96",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.07",
+     "positionVonLinks": "6.83",
+     "positionBis": "7.93",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "3.10",
+     "positionVonLinks": "5.79",
+     "positionBis": "6.89",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "4.14",
+     "positionVonLinks": "4.76",
+     "positionBis": "5.86",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "5.17",
+     "positionVonLinks": "3.73",
+     "positionBis": "4.83",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "6.21",
+     "positionVonLinks": "2.69",
+     "positionBis": "3.79",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonRechts": "7.24",
+     "positionVonLinks": "1.66",
+     "positionBis": "2.76",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonRechts": "8.28",
+     "positionVonLinks": "0.62",
+     "positionBis": "1.72",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonRechts": "9.31",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 10
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 10,
+   "hoehe": 8,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "0.76",
+     "positionBis": "1.56",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "1.52",
+     "positionBis": "2.32",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "2.28",
+     "positionBis": "3.08",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "3.04",
+     "positionBis": "3.84",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "3.80",
+     "positionBis": "4.60",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "4.56",
+     "positionBis": "5.36",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonLinks": "5.32",
+     "positionBis": "6.12",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonLinks": "6.08",
+     "positionBis": "6.88",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonLinks": "6.84",
+     "positionBis": "7.64",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonLinks": "7.60",
+     "positionBis": "8.40",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonLinks": "8.36",
+     "positionBis": "9.16",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 13,
+     "positionVonLinks": "9.12",
+     "positionBis": "9.92",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 14,
+     "positionVonLinks": "9.88",
+     "positionBis": "10.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 14
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 10,
+   "hoehe": 8,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "9.20",
+     "positionBis": "10.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "0.76",
+     "positionVonLinks": "8.44",
+     "positionBis": "9.24",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "1.52",
+     "positionVonLinks": "7.68",
+     "positionBis": "8.48",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "2.28",
+     "positionVonLinks": "6.92",
+     "positionBis": "7.72",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "3.04",
+     "positionVonLinks": "6.16",
+     "positionBis": "6.96",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "3.80",
+     "positionVonLinks": "5.40",
+     "positionBis": "6.20",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "4.56",
+     "positionVonLinks": "4.64",
+     "positionBis": "5.44",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonRechts": "5.32",
+     "positionVonLinks": "3.88",
+     "positionBis": "4.68",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonRechts": "6.08",
+     "positionVonLinks": "3.12",
+     "positionBis": "3.92",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonRechts": "6.84",
+     "positionVonLinks": "2.36",
+     "positionBis": "3.16",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonRechts": "7.60",
+     "positionVonLinks": "1.60",
+     "positionBis": "2.40",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonRechts": "8.36",
+     "positionVonLinks": "0.84",
+     "positionBis": "1.64",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 13,
+     "positionVonRechts": "9.12",
+     "positionVonLinks": "0.08",
+     "positionBis": "0.88",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 14,
+     "positionVonRechts": "9.88",
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 14
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 10,
+   "hoehe": 8,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.00",
+     "positionBis": "2.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.00",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "3.00",
+     "positionBis": "4.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "4.00",
+     "positionBis": "5.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "5.00",
+     "positionBis": "6.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "6.00",
+     "positionBis": "7.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonLinks": "7.00",
+     "positionBis": "8.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonLinks": "8.00",
+     "positionBis": "9.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonLinks": "9.00",
+     "positionBis": "10.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 10
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 10,
+   "hoehe": 8,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "9.00",
+     "positionBis": "10.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.00",
+     "positionVonLinks": "8.00",
+     "positionBis": "9.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.00",
+     "positionVonLinks": "7.00",
+     "positionBis": "8.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "3.00",
+     "positionVonLinks": "6.00",
+     "positionBis": "7.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "4.00",
+     "positionVonLinks": "5.00",
+     "positionBis": "6.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "5.00",
+     "positionVonLinks": "4.00",
+     "positionBis": "5.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "6.00",
+     "positionVonLinks": "3.00",
+     "positionBis": "4.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonRechts": "7.00",
+     "positionVonLinks": "2.00",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonRechts": "8.00",
+     "positionVonLinks": "1.00",
+     "positionBis": "2.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonRechts": "9.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "8.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 10
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 6.3,
+   "hoehe": 4.25,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.00",
+     "positionBis": "2.05",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.00",
+     "positionBis": "3.05",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "3.00",
+     "positionBis": "4.05",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "4.00",
+     "positionBis": "5.05",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "5.00",
+     "positionBis": "6.05",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "6.00",
+     "positionBis": "6.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 7
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 6.3,
+   "hoehe": 4.25,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "5.25",
+     "positionBis": "6.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.00",
+     "positionVonLinks": "4.25",
+     "positionBis": "5.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.00",
+     "positionVonLinks": "3.25",
+     "positionBis": "4.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "3.00",
+     "positionVonLinks": "2.25",
+     "positionBis": "3.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "4.00",
+     "positionVonLinks": "1.25",
+     "positionBis": "2.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "5.00",
+     "positionVonLinks": "0.25",
+     "positionBis": "1.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "6.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 7
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 6.3,
+   "hoehe": 4.25,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.03",
+     "positionBis": "2.13",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.07",
+     "positionBis": "3.17",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "3.10",
+     "positionBis": "4.21",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "4.14",
+     "positionBis": "5.24",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "5.17",
+     "positionBis": "6.28",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "6.21",
+     "positionBis": "6.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 7
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 6.3,
+   "hoehe": 4.25,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "5.20",
+     "positionBis": "6.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.03",
+     "positionVonLinks": "4.16",
+     "positionBis": "5.26",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.07",
+     "positionVonLinks": "3.13",
+     "positionBis": "4.23",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "3.10",
+     "positionVonLinks": "2.10",
+     "positionBis": "3.20",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "4.14",
+     "positionVonLinks": "1.06",
+     "positionBis": "2.16",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "5.17",
+     "positionVonLinks": "0.02",
+     "positionBis": "1.13",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "6.21",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 7
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 6.3,
+   "hoehe": 4.25,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "0.76",
+     "positionBis": "1.56",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "1.52",
+     "positionBis": "2.32",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "2.28",
+     "positionBis": "3.08",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "3.04",
+     "positionBis": "3.84",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "3.80",
+     "positionBis": "4.60",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "4.56",
+     "positionBis": "5.36",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonLinks": "5.32",
+     "positionBis": "6.12",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonLinks": "6.08",
+     "positionBis": "6.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 9
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 6.3,
+   "hoehe": 4.25,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "5.50",
+     "positionBis": "6.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "0.76",
+     "positionVonLinks": "4.74",
+     "positionBis": "5.54",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "1.52",
+     "positionVonLinks": "3.98",
+     "positionBis": "4.78",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "2.28",
+     "positionVonLinks": "3.22",
+     "positionBis": "4.02",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "3.04",
+     "positionVonLinks": "2.46",
+     "positionBis": "3.26",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "3.80",
+     "positionVonLinks": "1.70",
+     "positionBis": "2.50",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "4.56",
+     "positionVonLinks": "0.94",
+     "positionBis": "1.74",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonRechts": "5.32",
+     "positionVonLinks": "0.18",
+     "positionBis": "0.98",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonRechts": "6.08",
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 9
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 6.3,
+   "hoehe": 4.25,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.00",
+     "positionBis": "2.00",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.00",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "3.00",
+     "positionBis": "4.00",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "4.00",
+     "positionBis": "5.00",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "5.00",
+     "positionBis": "6.00",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "6.00",
+     "positionBis": "6.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 7
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 6.3,
+   "hoehe": 4.25,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "5.30",
+     "positionBis": "6.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.00",
+     "positionVonLinks": "4.30",
+     "positionBis": "5.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.00",
+     "positionVonLinks": "3.30",
+     "positionBis": "4.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "3.00",
+     "positionVonLinks": "2.30",
+     "positionBis": "3.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "4.00",
+     "positionVonLinks": "1.30",
+     "positionBis": "2.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "5.00",
+     "positionVonLinks": "0.30",
+     "positionBis": "1.30",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "6.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "4.25",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 7
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 1.04,
+   "hoehe": 3,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.04",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 1.04,
+   "hoehe": 3,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 1.04,
+   "hoehe": 3,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.04",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 1.04,
+   "hoehe": 3,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 1.04,
+   "hoehe": 3,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "0.76",
+     "positionBis": "1.04",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 2
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 1.04,
+   "hoehe": 3,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "0.24",
+     "positionBis": "1.04",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "0.76",
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 2
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 1.04,
+   "hoehe": 3,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.00",
+     "positionBis": "1.04",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 2
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 1.04,
+   "hoehe": 3,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "0.04",
+     "positionBis": "1.04",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 2
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 0.5,
+   "hoehe": 2,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "0.50",
+     "benoetigteLaenge": "2.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 0.5,
+   "hoehe": 2,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "2.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 0.5,
+   "hoehe": 2,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "0.50",
+     "benoetigteLaenge": "2.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 0.5,
+   "hoehe": 2,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "2.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 0.5,
+   "hoehe": 2,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "0.50",
+     "benoetigteLaenge": "2.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 0.5,
+   "hoehe": 2,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "2.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 0.5,
+   "hoehe": 2,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "0.50",
+     "benoetigteLaenge": "2.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 0.5,
+   "hoehe": 2,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "2.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 1
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 12.37,
+   "hoehe": 5.5,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.00",
+     "positionBis": "2.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.00",
+     "positionBis": "3.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "3.00",
+     "positionBis": "4.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "4.00",
+     "positionBis": "5.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "5.00",
+     "positionBis": "6.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "6.00",
+     "positionBis": "7.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonLinks": "7.00",
+     "positionBis": "8.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonLinks": "8.00",
+     "positionBis": "9.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonLinks": "9.00",
+     "positionBis": "10.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonLinks": "10.00",
+     "positionBis": "11.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonLinks": "11.00",
+     "positionBis": "12.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 13,
+     "positionVonLinks": "12.00",
+     "positionBis": "12.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 13
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 12.37,
+   "hoehe": 5.5,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "11.32",
+     "positionBis": "12.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.00",
+     "positionVonLinks": "10.32",
+     "positionBis": "11.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.00",
+     "positionVonLinks": "9.32",
+     "positionBis": "10.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "3.00",
+     "positionVonLinks": "8.32",
+     "positionBis": "9.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "4.00",
+     "positionVonLinks": "7.32",
+     "positionBis": "8.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "5.00",
+     "positionVonLinks": "6.32",
+     "positionBis": "7.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "6.00",
+     "positionVonLinks": "5.32",
+     "positionBis": "6.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonRechts": "7.00",
+     "positionVonLinks": "4.32",
+     "positionBis": "5.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonRechts": "8.00",
+     "positionVonLinks": "3.32",
+     "positionBis": "4.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonRechts": "9.00",
+     "positionVonLinks": "2.32",
+     "positionBis": "3.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonRechts": "10.00",
+     "positionVonLinks": "1.32",
+     "positionBis": "2.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonRechts": "11.00",
+     "positionVonLinks": "0.32",
+     "positionBis": "1.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 13,
+     "positionVonRechts": "12.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 13
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 12.37,
+   "hoehe": 5.5,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.03",
+     "positionBis": "2.13",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.07",
+     "positionBis": "3.17",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "3.10",
+     "positionBis": "4.21",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "4.14",
+     "positionBis": "5.24",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "5.17",
+     "positionBis": "6.28",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "6.21",
+     "positionBis": "7.31",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonLinks": "7.24",
+     "positionBis": "8.34",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonLinks": "8.28",
+     "positionBis": "9.38",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonLinks": "9.31",
+     "positionBis": "10.41",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonLinks": "10.35",
+     "positionBis": "11.45",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonLinks": "11.38",
+     "positionBis": "12.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 12
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 12.37,
+   "hoehe": 5.5,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "11.27",
+     "positionBis": "12.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.03",
+     "positionVonLinks": "10.23",
+     "positionBis": "11.33",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.07",
+     "positionVonLinks": "9.20",
+     "positionBis": "10.30",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "3.10",
+     "positionVonLinks": "8.17",
+     "positionBis": "9.27",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "4.14",
+     "positionVonLinks": "7.13",
+     "positionBis": "8.23",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "5.17",
+     "positionVonLinks": "6.09",
+     "positionBis": "7.19",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "6.21",
+     "positionVonLinks": "5.06",
+     "positionBis": "6.16",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonRechts": "7.24",
+     "positionVonLinks": "4.03",
+     "positionBis": "5.13",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonRechts": "8.28",
+     "positionVonLinks": "2.99",
+     "positionBis": "4.09",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonRechts": "9.31",
+     "positionVonLinks": "1.95",
+     "positionBis": "3.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonRechts": "10.35",
+     "positionVonLinks": "0.92",
+     "positionBis": "2.02",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonRechts": "11.38",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 12
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 12.37,
+   "hoehe": 5.5,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "0.76",
+     "positionBis": "1.56",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "1.52",
+     "positionBis": "2.32",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "2.28",
+     "positionBis": "3.08",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "3.04",
+     "positionBis": "3.84",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "3.80",
+     "positionBis": "4.60",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "4.56",
+     "positionBis": "5.36",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonLinks": "5.32",
+     "positionBis": "6.12",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonLinks": "6.08",
+     "positionBis": "6.88",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonLinks": "6.84",
+     "positionBis": "7.64",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonLinks": "7.60",
+     "positionBis": "8.40",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonLinks": "8.36",
+     "positionBis": "9.16",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 13,
+     "positionVonLinks": "9.12",
+     "positionBis": "9.92",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 14,
+     "positionVonLinks": "9.88",
+     "positionBis": "10.68",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 15,
+     "positionVonLinks": "10.64",
+     "positionBis": "11.44",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 16,
+     "positionVonLinks": "11.40",
+     "positionBis": "12.20",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 17,
+     "positionVonLinks": "12.16",
+     "positionBis": "12.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 17
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 12.37,
+   "hoehe": 5.5,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "11.57",
+     "positionBis": "12.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "0.76",
+     "positionVonLinks": "10.81",
+     "positionBis": "11.61",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "1.52",
+     "positionVonLinks": "10.05",
+     "positionBis": "10.85",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "2.28",
+     "positionVonLinks": "9.29",
+     "positionBis": "10.09",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "3.04",
+     "positionVonLinks": "8.53",
+     "positionBis": "9.33",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "3.80",
+     "positionVonLinks": "7.77",
+     "positionBis": "8.57",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "4.56",
+     "positionVonLinks": "7.01",
+     "positionBis": "7.81",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonRechts": "5.32",
+     "positionVonLinks": "6.25",
+     "positionBis": "7.05",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonRechts": "6.08",
+     "positionVonLinks": "5.49",
+     "positionBis": "6.29",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonRechts": "6.84",
+     "positionVonLinks": "4.73",
+     "positionBis": "5.53",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonRechts": "7.60",
+     "positionVonLinks": "3.97",
+     "positionBis": "4.77",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonRechts": "8.36",
+     "positionVonLinks": "3.21",
+     "positionBis": "4.01",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 13,
+     "positionVonRechts": "9.12",
+     "positionVonLinks": "2.45",
+     "positionBis": "3.25",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 14,
+     "positionVonRechts": "9.88",
+     "positionVonLinks": "1.69",
+     "positionBis": "2.49",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 15,
+     "positionVonRechts": "10.64",
+     "positionVonLinks": "0.93",
+     "positionBis": "1.73",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 16,
+     "positionVonRechts": "11.40",
+     "positionVonLinks": "0.17",
+     "positionBis": "0.97",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 17,
+     "positionVonRechts": "12.16",
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 17
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 12.37,
+   "hoehe": 5.5,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.00",
+     "positionBis": "2.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.00",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "3.00",
+     "positionBis": "4.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonLinks": "4.00",
+     "positionBis": "5.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonLinks": "5.00",
+     "positionBis": "6.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonLinks": "6.00",
+     "positionBis": "7.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonLinks": "7.00",
+     "positionBis": "8.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonLinks": "8.00",
+     "positionBis": "9.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonLinks": "9.00",
+     "positionBis": "10.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonLinks": "10.00",
+     "positionBis": "11.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonLinks": "11.00",
+     "positionBis": "12.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 13,
+     "positionVonLinks": "12.00",
+     "positionBis": "12.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 13
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 12.37,
+   "hoehe": 5.5,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "11.37",
+     "positionBis": "12.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.00",
+     "positionVonLinks": "10.37",
+     "positionBis": "11.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.00",
+     "positionVonLinks": "9.37",
+     "positionBis": "10.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "3.00",
+     "positionVonLinks": "8.37",
+     "positionBis": "9.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 5,
+     "positionVonRechts": "4.00",
+     "positionVonLinks": "7.37",
+     "positionBis": "8.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 6,
+     "positionVonRechts": "5.00",
+     "positionVonLinks": "6.37",
+     "positionBis": "7.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 7,
+     "positionVonRechts": "6.00",
+     "positionVonLinks": "5.37",
+     "positionBis": "6.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 8,
+     "positionVonRechts": "7.00",
+     "positionVonLinks": "4.37",
+     "positionBis": "5.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 9,
+     "positionVonRechts": "8.00",
+     "positionVonLinks": "3.37",
+     "positionBis": "4.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 10,
+     "positionVonRechts": "9.00",
+     "positionVonLinks": "2.37",
+     "positionBis": "3.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 11,
+     "positionVonRechts": "10.00",
+     "positionVonLinks": "1.37",
+     "positionBis": "2.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 12,
+     "positionVonRechts": "11.00",
+     "positionVonLinks": "0.37",
+     "positionBis": "1.37",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 13,
+     "positionVonRechts": "12.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "5.50",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 13
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 3,
+   "hoehe": 3,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.00",
+     "positionBis": "2.05",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.00",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.05",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 3
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 3,
+   "hoehe": 3,
+   "deckbreite": 1,
+   "lieferbreite": 1.05,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "1.95",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.00",
+     "positionVonLinks": "0.95",
+     "positionBis": "2.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.05",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.05",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 3
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 3,
+   "hoehe": 3,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.03",
+     "positionBis": "2.13",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.07",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.10",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 3
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 3,
+   "hoehe": 3,
+   "deckbreite": 1.035,
+   "lieferbreite": 1.1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "1.90",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.03",
+     "positionVonLinks": "0.86",
+     "positionBis": "1.97",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.07",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.10",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.10",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 3
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 3,
+   "hoehe": 3,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "0.76",
+     "positionBis": "1.56",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "1.52",
+     "positionBis": "2.32",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonLinks": "2.28",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 4
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 3,
+   "hoehe": 3,
+   "deckbreite": 0.76,
+   "lieferbreite": 0.8,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "2.20",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "0.76",
+     "positionVonLinks": "1.44",
+     "positionBis": "2.24",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "1.52",
+     "positionVonLinks": "0.68",
+     "positionBis": "1.48",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 4,
+     "positionVonRechts": "2.28",
+     "positionVonLinks": "0.00",
+     "positionBis": "0.80",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "0.80",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 4
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 3,
+   "hoehe": 3,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "links"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonLinks": "1.00",
+     "positionBis": "2.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonLinks": "2.00",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "links"
+    }
+   ],
+   "anzahlPlatten": 3
+  }
+ },
+ {
+  "eingabe": {
+   "breite": 3,
+   "hoehe": 3,
+   "deckbreite": 1,
+   "lieferbreite": 1,
+   "richtung": "rechts"
+  },
+  "erwartet": {
+   "schnittliste": [
+    {
+     "plattenNr": 1,
+     "positionVonRechts": "0.00",
+     "positionVonLinks": "2.00",
+     "positionBis": "3.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 2,
+     "positionVonRechts": "1.00",
+     "positionVonLinks": "1.00",
+     "positionBis": "2.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    },
+    {
+     "plattenNr": 3,
+     "positionVonRechts": "2.00",
+     "positionVonLinks": "0.00",
+     "positionBis": "1.00",
+     "benoetigteLaenge": "3.00",
+     "plattenbreite": "1.00",
+     "richtung": "rechts"
+    }
+   ],
+   "anzahlPlatten": 3
+  }
+ }
+]

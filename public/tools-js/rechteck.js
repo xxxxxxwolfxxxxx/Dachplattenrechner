@@ -34,52 +34,22 @@
             }, 1000);
         }
 
+        // Rechnung: src/utils/platten/rechteck.ts (von RechteckCalculator.astro als window.dprPlatten bereitgestellt)
         function berechneRechteck(breite, hoehe, deckbreite) {
-            const schnittliste = [];
             const lieferbreite = parseFloat(document.getElementById('lieferbreite').value);
-            
-            let anzahlPlatten = Math.ceil((breite - lieferbreite + deckbreite) / deckbreite);
-            
-            for (let i = 0; i < anzahlPlatten; i++) {
-                if (verlegerichtung === 'links') {
-                    let positionVonLinks = (i === 0) ? 0 : i * deckbreite;
-                    let positionVonLinksEnde = positionVonLinks + lieferbreite;
-                    positionVonLinksEnde = Math.min(positionVonLinksEnde, breite);
-                    
-                    if (positionVonLinks < breite) {
-                        schnittliste.push({
-                            plattenNr: i + 1,
-                            positionVonLinks: positionVonLinks.toFixed(2),
-                            positionBis: positionVonLinksEnde.toFixed(2),
-                            benoetigteLaenge: hoehe.toFixed(2),
-                            plattenbreite: lieferbreite.toFixed(2),
-                            richtung: 'links'
-                        });
-                    }
-                } else {
-                    let positionVonRechts = (i === 0) ? 0 : i * deckbreite;
-                    let positionVonLinks = breite - positionVonRechts - lieferbreite;
-                    positionVonLinks = Math.max(0, positionVonLinks);
-                    let positionVonLinksEnde = positionVonLinks + lieferbreite;
-                    
-                    if (positionVonRechts < breite && positionVonLinks >= 0) {
-                        schnittliste.push({
-                            plattenNr: i + 1,
-                            positionVonRechts: positionVonRechts.toFixed(2),
-                            positionVonLinks: positionVonLinks.toFixed(2),
-                            positionBis: positionVonLinksEnde.toFixed(2),
-                            benoetigteLaenge: hoehe.toFixed(2),
-                            plattenbreite: lieferbreite.toFixed(2),
-                            richtung: 'rechts'
-                        });
-                    }
+            const r = window.dprPlatten.berechneRechteck({ breite, hoehe, deckbreite, lieferbreite, richtung: verlegerichtung });
+            const schnittliste = r.platten.map(p => Object.assign(
+                { plattenNr: p.plattenNr },
+                p.vonRechts !== undefined ? { positionVonRechts: p.vonRechts.toFixed(2) } : {},
+                {
+                    positionVonLinks: p.von.toFixed(2),
+                    positionBis: p.bis.toFixed(2),
+                    benoetigteLaenge: p.laenge.toFixed(2),
+                    plattenbreite: p.plattenbreite.toFixed(2),
+                    richtung: verlegerichtung
                 }
-            }
-
-            return { 
-                schnittliste: schnittliste,
-                anzahlPlatten: schnittliste.length
-            };
+            ));
+            return { schnittliste: schnittliste, anzahlPlatten: r.anzahlPlatten, ueberstand: r.ueberstand };
         }
 
         function berechnen() {
@@ -109,6 +79,7 @@
             document.getElementById('benoetigte-plattenlaenge').textContent = hoehe.toFixed(2) + ' m';
             document.getElementById('anzahl-bleche-breite').textContent = rechteckBerechnung.anzahlPlatten + ' Stück';
             document.getElementById('gesamt-bleche').textContent = rechteckBerechnung.anzahlPlatten + ' Stück';
+            document.getElementById('ueberstand').textContent = rechteckBerechnung.ueberstand.toFixed(2) + ' m';
 
             const tbody = document.getElementById('schnitt-details');
             tbody.innerHTML = '';

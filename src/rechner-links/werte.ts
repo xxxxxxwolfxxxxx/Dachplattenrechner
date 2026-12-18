@@ -145,3 +145,24 @@ const HTML_ZEICHEN: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '
 export function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (z) => HTML_ZEICHEN[z]);
 }
+
+const liText = (text: string) => `<li>${escapeHtml(text)}</li>`;
+
+/** „Angaben aus dem Link“ ohne Textfelder; Standardwerte als Annahme gekennzeichnet. */
+export function angabenHtml(felder: readonly LinkFeld[], link: LinkWerte): string {
+  const zeilen = felder
+    .filter((f) => f.art !== 'text' && f.key in link.werte)
+    .map((f) => liText(`${f.label}: ${feldWertText(f, link.werte[f.key])}${link.annahmen.includes(f) ? ' (Annahme, nicht im Link angegeben)' : ''}`));
+  return zeilen.length ? `<h3>Angaben aus dem Link</h3><ul>${zeilen.join('')}</ul>` : '';
+}
+
+/** Kasten mit allem, was fehlt oder ungültig ist; leer, wenn nichts. */
+export function problemeHtml(link: LinkWerte, weitere: readonly string[] = []): string {
+  const zeilen = [
+    ...link.ungueltig.map(({ feld, grund }) => liText(`${feld.key}: ${grund}`)),
+    ...link.fehlend.map((feld) => liText(`${feld.key} fehlt – ${feldTitel(feld)}`)),
+    ...weitere.map(liText),
+  ];
+  if (!zeilen.length) return '';
+  return `<div class="link-ergebnis-fehler" role="alert"><p><strong>Für ein Ergebnis fehlt oder stimmt nicht:</strong></p><ul>${zeilen.join('')}</ul><p>Es wurde nichts berechnet.</p></div>`;
+}

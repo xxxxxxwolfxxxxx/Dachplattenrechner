@@ -4,6 +4,7 @@ import InfoBox from '../../components/InfoBox.astro';
 import AdUnit from '../../components/AdUnit.astro';
 import RechteckCalculator from '../../components/RechteckCalculator.astro';
 import EmbedSnippet from '../../components/EmbedSnippet.astro';
+import LinkAnleitung from '../../components/LinkAnleitung.astro';
 ---
 
 <ToolLayout
@@ -67,6 +68,8 @@ import EmbedSnippet from '../../components/EmbedSnippet.astro';
     </div>
   </div>
 
+  <div id="link-ergebnis"></div>
+
   <RechteckCalculator>
     <AdUnit slot="after-geometry" position="middle" />
   </RechteckCalculator>
@@ -79,6 +82,8 @@ import EmbedSnippet from '../../components/EmbedSnippet.astro';
   <InfoBox title="⚠️ Hinweis zur Genauigkeit" variant="warning">
     <p>Alle Ergebnisse dienen als Planungshilfe. Vor der Ausführung bitte von Fachkraft prüfen lassen.</p>
   </InfoBox>
+
+  <LinkAnleitung id="rechteck" />
 
   <EmbedSnippet
     slug="rechteck"

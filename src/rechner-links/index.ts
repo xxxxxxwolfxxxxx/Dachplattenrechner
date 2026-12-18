@@ -25,6 +25,7 @@ import {
   dachneigungLinkHtml,
   liesDachneigungLink,
 } from './dachneigung.ts';
+import { PLATTEN_HINWEIS, RECHTECK_BEISPIEL, RECHTECK_FELDER, RECHTECK_PFAD, liesRechteckLink, rechteckLinkHtml } from './rechteck.ts';
 import { GEWICHT_BEISPIEL, GEWICHT_FELDER, GEWICHT_HINWEIS, GEWICHT_PFAD, gewichtLinkHtml, liesGewichtLink } from './gewicht.ts';
 import { MATERIALIEN, MATERIAL_KATEGORIEN } from '../data/u-wert-materialien.ts';
 import { escapeHtml, type LinkFeld } from './werte.ts';
@@ -106,6 +107,17 @@ export const RECHNER_LINKS: readonly RechnerLink[] = [
       'genau eine Ausgangsangabe: grad, prozent oder hoehe zusammen mit breite. breite zu grad oder prozent liefert zusätzlich die Sparrenlänge.',
     hatRechenwerte: (params) => liesDachneigungLink(params).hatRechenwerte,
     ergebnisHtml: dachneigungLinkHtml,
+  },
+  {
+    id: 'rechteck',
+    pfad: RECHTECK_PFAD,
+    titel: 'Trapezplatten für Rechteck- und Quadratflächen (Schnittliste)',
+    felder: RECHTECK_FELDER,
+    beispiel: RECHTECK_BEISPIEL,
+    angaben: 'breite und hoehe in m. Deckbreite, Lieferbreite und Verlegerichtung sind optional.',
+    hinweis: PLATTEN_HINWEIS,
+    hatRechenwerte: (params) => liesRechteckLink(params).hatRechenwerte,
+    ergebnisHtml: rechteckLinkHtml,
   },
 ];
 
