@@ -49,5 +49,7 @@ export const config = {
     '/tools/u-wert',
     '/tools/dacheindeckung-gewicht/',
     '/tools/dacheindeckung-gewicht',
+    '/tools/dachneigung/',
+    '/tools/dachneigung',
   ],
 };

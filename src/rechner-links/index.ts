@@ -18,6 +18,13 @@ import {
   liesUWertLink,
   uWertLinkHtml,
 } from './u-wert.ts';
+import {
+  DACHNEIGUNG_BEISPIEL,
+  DACHNEIGUNG_FELDER,
+  DACHNEIGUNG_PFAD,
+  dachneigungLinkHtml,
+  liesDachneigungLink,
+} from './dachneigung.ts';
 import { GEWICHT_BEISPIEL, GEWICHT_FELDER, GEWICHT_HINWEIS, GEWICHT_PFAD, gewichtLinkHtml, liesGewichtLink } from './gewicht.ts';
 import { MATERIALIEN, MATERIAL_KATEGORIEN } from '../data/u-wert-materialien.ts';
 import { escapeHtml, type LinkFeld } from './werte.ts';
@@ -88,6 +95,17 @@ export const RECHNER_LINKS: readonly RechnerLink[] = [
     hinweis: GEWICHT_HINWEIS,
     hatRechenwerte: (params) => liesGewichtLink(params).hatRechenwerte,
     ergebnisHtml: gewichtLinkHtml,
+  },
+  {
+    id: 'dachneigung',
+    pfad: DACHNEIGUNG_PFAD,
+    titel: 'Dachneigung: Grad, Prozent, Verhältnis und Sparrenlänge',
+    felder: DACHNEIGUNG_FELDER,
+    beispiel: DACHNEIGUNG_BEISPIEL,
+    angaben:
+      'genau eine Ausgangsangabe: grad, prozent oder hoehe zusammen mit breite. breite zu grad oder prozent liefert zusätzlich die Sparrenlänge.',
+    hatRechenwerte: (params) => liesDachneigungLink(params).hatRechenwerte,
+    ergebnisHtml: dachneigungLinkHtml,
   },
 ];
 
