@@ -68,6 +68,12 @@ export function paramWert(params: URLSearchParams, key: string): string | null {
   return null;
 }
 
+/** Alle Werte eines wiederholten Parameters, Groß-/Kleinschreibung egal, in URL-Reihenfolge. */
+export function paramWerte(params: URLSearchParams, key: string): string[] {
+  const klein = key.toLowerCase();
+  return [...params].filter(([k]) => k.toLowerCase() === klein).map(([, v]) => v);
+}
+
 const runde = (wert: number, stellen: number) => Number(wert.toFixed(stellen));
 
 /** Liest und prüft alle Felder eines Rechners. Ersetzt nie stillschweigend fehlende oder ungültige Werte. */

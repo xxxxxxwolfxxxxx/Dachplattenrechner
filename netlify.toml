@@ -5,6 +5,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# U-Wert-Rechner lief bis 2026-12 als eigene App im iframe, jetzt direkt auf der Seite
+[[redirects]]
+  from = "/tools/u-wert-app/*"
+  to = "/tools/u-wert/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/projekt-dach/"
   to = "/ratgeber/blechdach/"

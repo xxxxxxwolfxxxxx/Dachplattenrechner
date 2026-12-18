@@ -42,5 +42,12 @@ export default antwort;
  * Der Test edge-rechner-link.test.ts prüft sie gegen RECHNER_LINKS.
  */
 export const config = {
-  path: ['/tools/sparren-rechner/', '/tools/sparren-rechner'],
+  path: [
+    '/tools/sparren-rechner/',
+    '/tools/sparren-rechner',
+    '/tools/u-wert/',
+    '/tools/u-wert',
+    '/tools/dacheindeckung-gewicht/',
+    '/tools/dacheindeckung-gewicht',
+  ],
 };

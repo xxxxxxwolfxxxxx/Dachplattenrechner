@@ -25,6 +25,10 @@ function rechnerAbschnitt(r: RechnerLink): string {
     ...r.felder.map(feldZeile),
     `- Beispiel: ${SITE_URL}${beispielPfad(r)}`,
     ...(r.hinweis ? [`- Wichtig: ${r.hinweis}`] : []),
+    ...(r.werteListen ?? []).flatMap((liste) => [
+      `- ${liste.titel}:`,
+      ...liste.eintraege.map((e) => `  - \`${e.wert}\`: ${e.label}`),
+    ]),
   ].join('\n');
 }
 
@@ -35,8 +39,6 @@ const WEITERE_SEITEN: readonly { titel: string; pfad: string; text: string }[] =
   { titel: 'Lattenrechner', pfad: '/tools/lattenrechner/', text: 'Dachlatten und Konterlatten' },
   { titel: 'PV-Rechner', pfad: '/tools/pv-rechner/', text: 'Solarmodule auf der Dachfläche' },
   { titel: 'Verschnitt-Optimierung', pfad: '/tools/verschnitt-optimierung/', text: 'Zuschnitt aus Lagerlängen' },
-  { titel: 'U-Wert-Rechner', pfad: '/tools/u-wert/', text: 'Wärmedurchgang des Dachaufbaus' },
-  { titel: 'Gewicht der Dacheindeckung', pfad: '/tools/dacheindeckung-gewicht/', text: 'Tabelle in kg/m² und kN/m²' },
   { titel: 'Schneelastzonen-Karte', pfad: '/tools/karte/', text: 'Karte der Schneelast- und Windzonen' },
 ];
 

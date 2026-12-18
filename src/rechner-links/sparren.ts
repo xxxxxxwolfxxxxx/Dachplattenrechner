@@ -2,6 +2,7 @@
 // Rechnet ausschließlich über src/utils/sparren.ts (keine zweite Rechenlogik).
 
 import { EINDECKUNGEN } from '../data/eindeckungen.ts';
+import { EINDECKUNG_FELD } from './gewicht.ts';
 import {
   FESTIGKEITSKLASSEN,
   berechneSparren,
@@ -26,13 +27,7 @@ export const SPARREN_FELDER: readonly LinkFeld[] = [
   { art: 'zahl', key: 'stuetzweite', label: 'Stützweite in Sparrenrichtung', einheit: 'm', min: 0.5, max: 12, stellen: 2, pflicht: true },
   { art: 'zahl', key: 'abstand', label: 'Sparrenabstand, Mitte zu Mitte', einheit: 'm', min: 0.3, max: 1.5, stellen: 3, pflicht: true },
   { art: 'zahl', key: 'neigung', label: 'Dachneigung', einheit: '°', min: 0, max: 90, stellen: 1, pflicht: true },
-  {
-    art: 'auswahl',
-    key: 'eindeckung',
-    label: 'Eindeckung',
-    optionen: EINDECKUNGEN.map((e) => ({ wert: e.id, label: `${e.label} (${dezimal(e.gewicht)} kN/m²)` })),
-    pflicht: true,
-  },
+  EINDECKUNG_FELD,
   {
     art: 'auswahl',
     key: 'zone',

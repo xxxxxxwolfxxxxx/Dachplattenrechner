@@ -1,6 +1,7 @@
 ---
 import ToolLayout from '../../../layouts/ToolLayout.astro';
-import InfoBox from '../../../components/InfoBox.astro';
+import InfoBox from '../../../components/InfoBox.astro'
+import LinkAnleitung from '../../../components/LinkAnleitung.astro';
 
 // Sichtbare FAQ und FAQPage-Markup aus einer Quelle – sonst laufen beide auseinander
 const faq = [
@@ -72,33 +73,84 @@ const faq = [
     </InfoBox>
   </div>
 
-  <div class="preview-screenshot">
-    <div class="preview-label">📊 So sieht dein Ergebnis aus:</div>
-    <svg width="100%" viewBox="0 0 500 200" style="max-width:500px;display:block;margin:0 auto;">
-      <rect width="500" height="200" rx="12" fill="url(#gradU)"/>
-      <defs><linearGradient id="gradU" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1e3c72"/><stop offset="100%" style="stop-color:#2a5298"/></linearGradient></defs>
-      <text x="20" y="35" fill="#ffd700" font-size="14" font-weight="bold" font-family="sans-serif">Ergebnis – Dachaufbau mit 120mm Dämmung</text>
-      <line x1="20" y1="45" x2="480" y2="45" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-      <text x="20" y="75" fill="#cbd5e1" font-size="12" font-family="sans-serif">Gesamter U-Wert:</text>
-      <text x="250" y="80" fill="#10b981" font-size="28" font-weight="bold" font-family="sans-serif">0,24</text>
-      <text x="330" y="80" fill="#cbd5e1" font-size="14" font-family="sans-serif">W/(m²·K)</text>
-      <text x="20" y="108" fill="#10b981" font-size="11" font-family="sans-serif">✓ Erfüllt GEG-Grenzwert Steildach (≤ 0,24 W/m²K)</text>
-      <line x1="20" y1="118" x2="480" y2="118" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-      <text x="20" y="138" fill="#cbd5e1" font-size="11" font-family="sans-serif">Schicht 1: Trapezblech 0,75mm</text><text x="380" y="138" fill="white" font-size="11" font-family="sans-serif" text-anchor="end">R = 0,001</text>
-      <text x="20" y="158" fill="#cbd5e1" font-size="11" font-family="sans-serif">Schicht 2: Mineralwolle 120mm</text><text x="380" y="158" fill="white" font-size="11" font-family="sans-serif" text-anchor="end">R = 3,158</text>
-      <text x="20" y="178" fill="#cbd5e1" font-size="11" font-family="sans-serif">Schicht 3: Dampfbremse</text><text x="380" y="178" fill="white" font-size="11" font-family="sans-serif" text-anchor="end">R = 0,020</text>
-    </svg>
-  </div>
+  <div id="link-ergebnis"></div>
 
-  <!-- U-Wert-Rechner als iframe (eigenständige Vite-React-App) -->
-  <div class="iframe-wrapper">
-    <iframe
-      src="/tools/u-wert-app/"
-      title="U-Wert Rechner – Wärmeschutz nach DIN EN ISO 6946"
-      class="u-wert-frame"
-      loading="lazy"
-      allowfullscreen
-    ></iframe>
+  <div class="u-wert-rechner">
+    <div class="section">
+      <h2>1. Bauteil und Klima</h2>
+      <div class="bauteil-wahl" role="radiogroup" aria-label="Bauteil">
+        <button type="button" class="bauteil-knopf" data-bauteil="ROOF" role="radio">Dach / Decke</button>
+        <button type="button" class="bauteil-knopf" data-bauteil="WALL" role="radio">Außenwand</button>
+        <button type="button" class="bauteil-knopf" data-bauteil="FLOOR" role="radio">Fußboden (kalt)</button>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="ti">Innentemperatur (°C)</label>
+          <input type="number" id="ti" step="0.5" min="-30" max="40" value="20" />
+        </div>
+        <div class="input-group">
+          <label for="ta">Außentemperatur (°C)</label>
+          <input type="number" id="ta" step="0.5" min="-40" max="40" value="-5" />
+        </div>
+        <div class="input-group">
+          <label for="phii">Luftfeuchte innen (%)</label>
+          <input type="number" id="phii" step="1" min="0" max="100" value="50" />
+        </div>
+        <div class="input-group">
+          <label for="phia">Luftfeuchte außen (%)</label>
+          <input type="number" id="phia" step="1" min="0" max="100" value="80" />
+        </div>
+      </div>
+      <p class="hint">Standard für die Tauwasserprüfung nach DIN 4108-3: 20 °C und 50 % innen, −5 °C und 80 % außen.</p>
+      <p class="hint" id="vorbelegt" hidden></p>
+    </div>
+
+    <div class="section">
+      <h2>2. Schichtaufbau von innen nach außen</h2>
+      <ol id="schichten" class="schichten"></ol>
+      <button type="button" id="schicht-neu" class="knopf-zweit">+ Schicht hinzufügen</button>
+    </div>
+
+    <div id="fehler" class="fehler" role="alert" hidden></div>
+
+    <div id="ergebnis" class="results" aria-live="polite">
+      <h2>Ergebnis</h2>
+      <div class="kennwerte">
+        <div class="kennwert">
+          <span class="kennwert-titel">U-Wert</span>
+          <span class="kennwert-zahl" id="u-wert">–</span>
+          <span class="kennwert-einheit">W/(m²K)</span>
+        </div>
+        <div class="kennwert">
+          <span class="kennwert-titel">R<sub>T</sub> gesamt</span>
+          <span class="kennwert-zahl kennwert-zahl--klein" id="r-gesamt">–</span>
+          <span class="kennwert-einheit">m²K/W</span>
+        </div>
+      </div>
+      <p id="u-grenze" class="u-grenze"></p>
+      <div id="tauwasser" class="tauwasser"></div>
+      <figure class="diagramm">
+        <div id="diagramm"></div>
+        <figcaption>Temperatur (rot), Sättigungsdampfdruck (grau gestrichelt) und Dampfdruck (blau) von innen nach außen. Rot hinterlegt: Tauwasser möglich.</figcaption>
+      </figure>
+      <div class="tabelle-wrap">
+        <table class="schicht-tabelle" aria-label="Schichten mit Wärmedurchlasswiderstand und sd-Wert">
+          <thead>
+            <tr><th scope="col">Nr.</th><th scope="col">Schicht</th><th scope="col">Dicke</th><th scope="col">R (m²K/W)</th><th scope="col">s<sub>d</sub> (m)</th></tr>
+          </thead>
+          <tbody id="schicht-tabelle"></tbody>
+        </table>
+      </div>
+      <details class="rechenweg">
+        <summary>Rechenweg anzeigen</summary>
+        <ul id="rechenweg"></ul>
+      </details>
+      <div class="ergebnis-knoepfe no-print">
+        <button type="button" id="drucken" class="knopf-zweit">Nachweis drucken</button>
+        <button type="button" id="link-kopieren" class="knopf-zweit">Link zu diesem Aufbau kopieren</button>
+        <span id="link-status" class="hint" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
 
   <InfoBox title="Was bedeuten die Eingabewerte?" variant="tip">
@@ -113,6 +165,8 @@ const faq = [
   <InfoBox title="⚠️ Hinweis" variant="warning">
     <p>Die Berechnungen basieren auf normierten Verfahren und dienen als Planungshilfe. Für einen rechtsverbindlichen Energieausweis oder Bauantrag ist die Prüfung durch einen qualifizierten Energieberater erforderlich.</p>
   </InfoBox>
+
+  <LinkAnleitung id="u-wert" />
 
   <section class="faq-section" aria-labelledby="faq-heading">
     <h2 id="faq-heading">Häufige Fragen zum U-Wert am Dach</h2>
@@ -144,8 +198,6 @@ const faq = [
 </ToolLayout>
 
 <style>
-  .preview-screenshot { background: var(--gradient-surface); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 28px; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); }
-  .preview-label { color: var(--text-secondary); font-size: 13px; margin-bottom: 12px; font-weight: 500; }
   .u-wert-intro { margin-bottom: 0; }
   .u-wert-intro h1 {
     color: var(--accent-blue);
@@ -158,30 +210,6 @@ const faq = [
     line-height: 1.6;
     max-width: 62ch;
     margin: 0;
-  }
-
-  .iframe-wrapper {
-    width: 100%;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    border: 1px solid var(--border-color);
-    margin: 20px 0;
-    background: rgba(255, 255, 255, 0.95);
-  }
-
-  .u-wert-frame {
-    width: 100%;
-    height: 920px;
-    border: none;
-    display: block;
-  }
-
-  @media (max-width: 768px) {
-    .u-wert-frame { height: 1100px; }
-  }
-  @media (max-width: 480px) {
-    .u-wert-frame { height: 1300px; }
   }
 
   .faq-section {
@@ -232,5 +260,475 @@ const faq = [
   .info-section li {
     color: var(--text-secondary);
     margin-bottom: 10px;
+  }
+</style>
+
+<script>
+  import { MATERIALIEN, MATERIAL_KATEGORIEN, STANDARD_AUFBAU } from '../../../data/u-wert-materialien';
+  import { BAUTEIL_AUS_LINK, liesUWertLink, uWertLinkAus, MAX_SCHICHTEN } from '../../../rechner-links/u-wert';
+  import { escapeHtml } from '../../../rechner-links/werte';
+  import {
+    BAUTEIL_NAMEN,
+    U_GRENZE_DACH,
+    UEBERGANG,
+    saettigungsdruck,
+    werteUWertAus,
+    type Bauteil,
+    type UWertAuswertung,
+  } from '../../../utils/u-wert';
+
+  interface SchichtZustand {
+    id: string;
+    /** Dicke in mm */
+    dicke: number;
+    lambda: number;
+    mu: number;
+  }
+
+  const feld = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+  const dezimal = (x: number, stellen: number) => x.toFixed(stellen).replace('.', ',');
+  const zahl = (text: string) => parseFloat(text.replace(',', '.'));
+  const material = (id: string) => MATERIALIEN.find((m) => m.id === id);
+
+  let bauteil: Bauteil = 'ROOF';
+  let schichten: SchichtZustand[] = STANDARD_AUFBAU.map((s) => {
+    const m = material(s.id)!;
+    return { id: s.id, dicke: s.dicke, lambda: m.lambda, mu: m.mu };
+  });
+
+  // ---------- Schichtliste ----------
+
+  function materialAuswahl(aktuell: string): HTMLSelectElement {
+    const select = document.createElement('select');
+    for (const [kategorie, titel] of Object.entries(MATERIAL_KATEGORIEN)) {
+      const gruppe = document.createElement('optgroup');
+      gruppe.label = titel;
+      for (const m of MATERIALIEN.filter((x) => x.kategorie === kategorie)) {
+        const option = new Option(m.name, m.id, false, m.id === aktuell);
+        gruppe.appendChild(option);
+      }
+      select.appendChild(gruppe);
+    }
+    return select;
+  }
+
+  function eingabe(label: string, wert: number, schritt: string, onWert: (x: number) => void): HTMLElement {
+    const gruppe = document.createElement('div');
+    gruppe.className = 'input-group';
+    const id = `s-${Math.random().toString(36).slice(2, 9)}`;
+    const beschriftung = document.createElement('label');
+    beschriftung.htmlFor = id;
+    beschriftung.textContent = label;
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.id = id;
+    input.step = schritt;
+    input.value = String(wert);
+    input.addEventListener('input', () => {
+      const x = zahl(input.value);
+      if (Number.isFinite(x)) onWert(x);
+      rechne();
+    });
+    gruppe.append(beschriftung, input);
+    return gruppe;
+  }
+
+  function knopf(text: string, titel: string, onClick: () => void, aus = false): HTMLButtonElement {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'schicht-knopf';
+    b.textContent = text;
+    b.title = titel;
+    b.setAttribute('aria-label', titel);
+    b.disabled = aus;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function zeichneSchichten(): void {
+    const liste = feld<HTMLOListElement>('schichten');
+    liste.replaceChildren(
+      ...schichten.map((s, i) => {
+        const m = material(s.id);
+        const li = document.createElement('li');
+        li.className = 'schicht';
+        li.style.setProperty('--schicht-farbe', m?.farbe ?? '#94a3b8');
+
+        const kopf = document.createElement('div');
+        kopf.className = 'schicht-kopf';
+        const nr = document.createElement('span');
+        nr.className = 'schicht-nr';
+        nr.textContent = String(i + 1);
+        const auswahl = materialAuswahl(s.id);
+        auswahl.setAttribute('aria-label', `Material Schicht ${i + 1}`);
+        auswahl.addEventListener('change', () => {
+          const neu = material(auswahl.value);
+          if (!neu) return;
+          schichten[i] = { ...schichten[i], id: neu.id, lambda: neu.lambda, mu: neu.mu };
+          zeichneSchichten();
+          rechne();
+        });
+        const knoepfe = document.createElement('div');
+        knoepfe.className = 'schicht-knoepfe';
+        knoepfe.append(
+          knopf('↑', `Schicht ${i + 1} nach innen schieben`, () => verschiebe(i, -1), i === 0),
+          knopf('↓', `Schicht ${i + 1} nach außen schieben`, () => verschiebe(i, 1), i === schichten.length - 1),
+          knopf('✕', `Schicht ${i + 1} entfernen`, () => entferne(i), schichten.length === 1),
+        );
+        kopf.append(nr, auswahl, knoepfe);
+
+        const werte = document.createElement('div');
+        werte.className = 'input-row schicht-werte';
+        werte.append(
+          eingabe('Dicke (mm)', s.dicke, '0.5', (x) => (schichten[i] = { ...schichten[i], dicke: x })),
+          eingabe('λ (W/(m·K))', s.lambda, '0.001', (x) => (schichten[i] = { ...schichten[i], lambda: x })),
+          eingabe('μ (Dampfdiffusion)', s.mu, '1', (x) => (schichten[i] = { ...schichten[i], mu: x })),
+        );
+        li.append(kopf, werte);
+        return li;
+      }),
+    );
+    feld<HTMLButtonElement>('schicht-neu').disabled = schichten.length >= MAX_SCHICHTEN;
+  }
+
+  function verschiebe(i: number, richtung: number): void {
+    const ziel = i + richtung;
+    if (ziel < 0 || ziel >= schichten.length) return;
+    const neu = [...schichten];
+    [neu[i], neu[ziel]] = [neu[ziel], neu[i]];
+    schichten = neu;
+    zeichneSchichten();
+    rechne();
+  }
+
+  function entferne(i: number): void {
+    schichten = schichten.filter((_, j) => j !== i);
+    zeichneSchichten();
+    rechne();
+  }
+
+  // ---------- Rechnen und Ausgabe ----------
+
+  function randbedingungen() {
+    return {
+      ti: zahl(feld<HTMLInputElement>('ti').value),
+      ta: zahl(feld<HTMLInputElement>('ta').value),
+      phiI: zahl(feld<HTMLInputElement>('phii').value) / 100,
+      phiA: zahl(feld<HTMLInputElement>('phia').value) / 100,
+    };
+  }
+
+  function pruefe(): string | null {
+    const rb = randbedingungen();
+    if (![rb.ti, rb.ta, rb.phiI, rb.phiA].every(Number.isFinite)) return 'Bitte Temperaturen und Luftfeuchten angeben.';
+    if (rb.phiI < 0 || rb.phiI > 1 || rb.phiA < 0 || rb.phiA > 1) return 'Die Luftfeuchte muss zwischen 0 und 100 % liegen.';
+    const falsch = schichten.findIndex((s) => !(s.dicke > 0) || !(s.lambda > 0) || !(s.mu >= 0));
+    if (falsch >= 0) return `Schicht ${falsch + 1}: Dicke und λ müssen größer als 0 sein, μ mindestens 0.`;
+    return null;
+  }
+
+  function diagramm(a: UWertAuswertung): string {
+    const gesamt = schichten.reduce((s, x) => s + x.dicke / 1000, 0) || 1;
+    const sx = (x: number) => 50 + (x / gesamt) * 500;
+    const temps = a.temperatur.map((p) => p.T);
+    const tMin = Math.min(...temps);
+    const tMax = Math.max(...temps);
+    const rand = Math.max(3, (tMax - tMin) * 0.15);
+    const [unten, oben] = [tMin - rand, tMax + rand];
+    const drucke = [...a.dampf.map((p) => p.P), ...a.temperatur.map((p) => saettigungsdruck(p.T))];
+    const pMax = Math.max(...drucke) * 1.1 || 4000;
+    const sy = (t: number) => 250 - ((t - unten) / (oben - unten)) * 200;
+    const sp = (p: number) => 250 - (p / pMax) * 200;
+    const pfad = (punkte: [number, number][]) => punkte.map(([x, y], i) => `${i ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+
+    let x = 0;
+    const flaechen = schichten
+      .map((s) => {
+        const breite = (s.dicke / 1000 / gesamt) * 500;
+        const links = sx(x);
+        x += s.dicke / 1000;
+        const farbe = escapeHtml(material(s.id)?.farbe ?? '#94a3b8');
+        return `<rect x="${links}" y="50" width="${breite}" height="200" fill="${farbe}" fill-opacity="0.12" stroke="${farbe}" stroke-width="1"/>`;
+      })
+      .join('');
+    const tauwasser = a.temperatur
+      .slice(1)
+      .map((p, j) => {
+        const vor = a.temperatur[j];
+        const nass = (a.dampf[j + 1]?.P ?? 0) > saettigungsdruck(p.T) || (a.dampf[j]?.P ?? 0) > saettigungsdruck(vor.T);
+        return nass ? `<rect x="${sx(vor.x)}" y="50" width="${sx(p.x) - sx(vor.x)}" height="200" fill="rgba(239,68,68,0.3)"/>` : '';
+      })
+      .join('');
+    return `<svg viewBox="0 0 600 290" role="img" aria-label="Temperatur- und Dampfdruckverlauf im Bauteil">
+      <text x="50" y="30" fill="#60a5fa" font-size="14" font-weight="700">INNEN</text>
+      <text x="550" y="30" fill="#f87171" font-size="14" font-weight="700" text-anchor="end">AUSSEN</text>
+      ${flaechen}${tauwasser}
+      <path d="${pfad(a.temperatur.map((p) => [sx(p.x), sy(p.T)]))}" fill="none" stroke="#ef4444" stroke-width="3"/>
+      <path d="${pfad(a.temperatur.map((p) => [sx(p.x), sp(saettigungsdruck(p.T))]))}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="${pfad(a.dampf.map((p) => [sx(p.x), sp(p.P)]))}" fill="none" stroke="#3b82f6" stroke-width="3"/>
+      <text x="46" y="${sy(a.temperatur[0].T) + 4}" fill="#f8fafc" font-size="11" text-anchor="end">${dezimal(a.temperatur[0].T, 1)}°</text>
+      <text x="554" y="${sy(a.temperatur.at(-1)!.T) + 4}" fill="#f8fafc" font-size="11">${dezimal(a.temperatur.at(-1)!.T, 1)}°</text>
+      <g font-size="11" fill="#cbd5e1">
+        <line x1="50" y1="275" x2="70" y2="275" stroke="#ef4444" stroke-width="3"/><text x="75" y="279">Temperatur</text>
+        <line x1="190" y1="275" x2="210" y2="275" stroke="#3b82f6" stroke-width="3"/><text x="215" y="279">Dampfdruck</text>
+        <line x1="330" y1="275" x2="350" y2="275" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/><text x="355" y="279">Sättigung</text>
+      </g>
+    </svg>`;
+  }
+
+  function zelle(tag: 'td' | 'th', text: string): HTMLElement {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  }
+
+  function rechne(): void {
+    const fehler = pruefe();
+    feld('fehler').hidden = fehler === null;
+    feld('fehler').textContent = fehler ?? '';
+    feld('ergebnis').hidden = fehler !== null;
+    if (fehler) return;
+
+    const rb = randbedingungen();
+    const liste = schichten.map((s) => ({ name: material(s.id)?.name ?? s.id, dicke: s.dicke / 1000, lambda: s.lambda, mu: s.mu }));
+    const a = werteUWertAus(liste, bauteil, rb);
+    const { rSi, rSe } = UEBERGANG[bauteil];
+
+    const uFeld = feld('u-wert');
+    uFeld.textContent = dezimal(a.U, 3);
+    uFeld.classList.toggle('kennwert-zahl--gut', a.U <= U_GRENZE_DACH);
+    uFeld.classList.toggle('kennwert-zahl--schlecht', a.U > U_GRENZE_DACH);
+    feld('r-gesamt').textContent = dezimal(a.RT, 3);
+    feld('u-grenze').textContent =
+      bauteil === 'ROOF'
+        ? `${a.U <= U_GRENZE_DACH ? '✓ Erfüllt' : '✕ Erfüllt nicht'} den GEG-Höchstwert bei Sanierung für Steildächer (0,24 W/(m²K)). Flachdach: 0,20 W/(m²K).`
+        : bauteil === 'WALL'
+          ? `${a.U <= 0.24 ? '✓ Erfüllt' : '✕ Erfüllt nicht'} den GEG-Höchstwert bei Sanierung für Außenwände (0,24 W/(m²K)).`
+          : `${a.U <= 0.3 ? '✓ Erfüllt' : '✕ Erfüllt nicht'} den GEG-Höchstwert bei Sanierung für Decken gegen unbeheizte Räume (0,30 W/(m²K)).`;
+
+    const tau = feld('tauwasser');
+    tau.className = `tauwasser ${a.kondensat ? 'tauwasser--ja' : 'tauwasser--nein'}`;
+    const titel = document.createElement('strong');
+    titel.textContent = a.kondensat ? 'Tauwasser möglich' : 'Kein Tauwasser';
+    const text = document.createElement('p');
+    text.textContent = a.kondensat
+      ? 'Der Dampfdruck erreicht im Aufbau den Sättigungsdruck. Prüfe die Dampfbremse innen oder baue außen diffusionsoffener.'
+      : `Der Dampfdruck bleibt überall unter dem Sättigungsdruck. Oberflächentemperatur innen ${dezimal(a.temperatur[0].T, 1)} °C.`;
+    tau.replaceChildren(titel, text);
+
+    feld('diagramm').innerHTML = diagramm(a);
+
+    feld('schicht-tabelle').replaceChildren(
+      ...schichten.map((s, i) => {
+        const tr = document.createElement('tr');
+        tr.append(
+          zelle('td', String(i + 1)),
+          zelle('th', material(s.id)?.name ?? s.id),
+          zelle('td', `${dezimal(s.dicke, 1)} mm`),
+          zelle('td', dezimal(a.r[i], 3)),
+          zelle('td', dezimal(a.sd[i], 2)),
+        );
+        tr.firstElementChild?.nextElementSibling?.setAttribute('scope', 'row');
+        return tr;
+      }),
+    );
+
+    const summe = a.RT - rSi - rSe;
+    feld('rechenweg').replaceChildren(
+      ...[
+        `R_T = R_si + Σ(d/λ) + R_se = ${dezimal(rSi, 2)} + ${dezimal(summe, 3)} + ${dezimal(rSe, 2)} = ${dezimal(a.RT, 3)} m²K/W (DIN EN ISO 6946, ${BAUTEIL_NAMEN[bauteil]})`,
+        `U = 1 / R_T = ${dezimal(a.U, 3)} W/(m²K)`,
+        'Tauwasser: Dampfdruck linear über s_d zwischen innen und außen, Sättigungsdruck nach Magnus-Formel (Glaser-Verfahren, DIN 4108-3)',
+      ].map((z) => {
+        const li = document.createElement('li');
+        li.textContent = z;
+        return li;
+      }),
+    );
+  }
+
+  function setzeBauteil(neu: Bauteil): void {
+    bauteil = neu;
+    for (const b of document.querySelectorAll<HTMLButtonElement>('.bauteil-knopf')) {
+      b.setAttribute('aria-checked', String(b.dataset.bauteil === neu));
+    }
+  }
+
+  // ---------- Vorbelegung aus dem Link ----------
+
+  function uebernehmeLink(): void {
+    document.getElementById('link-ergebnis')?.setAttribute('hidden', '');
+    const link = liesUWertLink(new URLSearchParams(location.search));
+    if (!link.hatRechenwerte) return;
+    if (typeof link.werte.bauteil === 'string') setzeBauteil(BAUTEIL_AUS_LINK[link.werte.bauteil]);
+    for (const key of ['ti', 'ta', 'phii', 'phia'] as const) {
+      if (key in link.werte) feld<HTMLInputElement>(key).value = String(link.werte[key]);
+    }
+    const schichtFehler = link.ungueltig.some((u) => u.feld.key === 'schicht') || link.schichten.length === 0;
+    if (!schichtFehler) {
+      schichten = link.schichten.map((s) => ({ id: s.material.id, dicke: s.dicke, lambda: s.lambda, mu: s.mu }));
+    }
+    const offen = link.ungueltig.map((u) => `${u.feld.key}: ${u.grund}`);
+    const hinweis = feld('vorbelegt');
+    hinweis.textContent =
+      'Werte aus dem Link übernommen. Du kannst alles ändern.' +
+      (offen.length ? ` Nicht übernommen: ${offen.join('; ')}.` : '') +
+      (schichtFehler ? ' Der Schichtaufbau ist ein Beispiel.' : '');
+    hinweis.hidden = false;
+  }
+
+  // ---------- Start ----------
+
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.bauteil-knopf')) {
+    b.addEventListener('click', () => {
+      setzeBauteil(b.dataset.bauteil as Bauteil);
+      rechne();
+    });
+  }
+  for (const id of ['ti', 'ta', 'phii', 'phia']) feld(id).addEventListener('input', rechne);
+  feld('schicht-neu').addEventListener('click', () => {
+    if (schichten.length >= MAX_SCHICHTEN) return;
+    const m = material('mineral-wool-035')!;
+    schichten = [...schichten, { id: m.id, dicke: 50, lambda: m.lambda, mu: m.mu }];
+    zeichneSchichten();
+    rechne();
+  });
+  feld('drucken').addEventListener('click', () => window.print());
+  feld('link-kopieren').addEventListener('click', async () => {
+    const rb = randbedingungen();
+    const pfad = uWertLinkAus({ bauteil, ti: rb.ti, ta: rb.ta, phii: rb.phiI * 100, phia: rb.phiA * 100, schichten });
+    const url = `${location.origin}${pfad}`;
+    const status = feld('link-status');
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link kopiert.';
+    } catch {
+      status.textContent = url;
+    }
+  });
+
+  setzeBauteil(bauteil);
+  uebernehmeLink();
+  zeichneSchichten();
+  rechne();
+</script>
+
+<style is:global>
+  .u-wert-rechner { margin: 24px 0; }
+  .u-wert-rechner .hint { font-size: 0.9em; color: var(--text-secondary); margin: 8px 0 0; }
+  .u-wert-rechner .bauteil-wahl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .u-wert-rechner .bauteil-knopf,
+  .u-wert-rechner .knopf-zweit {
+    border: 1px solid var(--border-color);
+    background: rgba(15, 23, 42, 0.6);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+  }
+  .u-wert-rechner .bauteil-knopf:hover,
+  .u-wert-rechner .knopf-zweit:hover:not(:disabled) { border-color: var(--accent-blue); }
+  .u-wert-rechner .bauteil-knopf:focus-visible,
+  .u-wert-rechner .knopf-zweit:focus-visible,
+  .u-wert-rechner .schicht-knopf:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+  .u-wert-rechner .bauteil-knopf[aria-checked='true'] {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: #fff;
+  }
+  .u-wert-rechner .knopf-zweit:disabled { opacity: 0.5; cursor: not-allowed; }
+  .u-wert-rechner .schichten { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 12px; }
+  .u-wert-rechner .schicht {
+    min-width: 0;
+    border: 1px solid var(--border-color);
+    border-left: 6px solid var(--schicht-farbe);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    background: rgba(15, 23, 42, 0.35);
+  }
+  .u-wert-rechner .schicht-kopf { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .u-wert-rechner .schicht-nr {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(14, 165, 233, 0.15);
+    color: var(--accent-blue);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .u-wert-rechner .schicht-kopf select {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 9px 12px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font: inherit;
+  }
+  .u-wert-rechner .schicht-knoepfe { display: flex; gap: 4px; flex: none; margin-left: auto; }
+  .u-wert-rechner .schicht-knopf {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .u-wert-rechner .schicht-knopf:hover:not(:disabled) { border-color: var(--accent-blue); color: var(--text-primary); }
+  .u-wert-rechner .schicht-knopf:disabled { opacity: 0.35; cursor: not-allowed; }
+  .u-wert-rechner .schicht-werte { margin: 0; flex-direction: row; }
+  .u-wert-rechner .schicht-werte .input-group { flex: 1 1 80px; min-width: 0; }
+  .u-wert-rechner .schicht-werte input { width: 100%; min-width: 0; }
+  .u-wert-rechner .fehler {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin: 16px 0;
+  }
+  .u-wert-rechner .results h2 { color: var(--accent-blue); margin: 0 0 12px; font-size: 1.25rem; }
+  .u-wert-rechner .kennwerte { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+  .u-wert-rechner .kennwert { display: grid; gap: 2px; }
+  .u-wert-rechner .kennwert-titel { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .u-wert-rechner .kennwert-zahl { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3rem); font-weight: 800; line-height: 1; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .u-wert-rechner .kennwert-zahl--klein { font-size: 1.6rem; }
+  .u-wert-rechner .kennwert-zahl--gut { color: var(--accent-green); }
+  .u-wert-rechner .kennwert-zahl--schlecht { color: #f87171; }
+  .u-wert-rechner .kennwert-einheit { font-size: 0.85rem; color: var(--text-secondary); }
+  .u-wert-rechner .u-grenze { margin: 12px 0; color: var(--text-secondary); }
+  .u-wert-rechner .tauwasser { border-radius: var(--radius-md); padding: 12px 16px; margin: 12px 0; }
+  .u-wert-rechner .tauwasser p { margin: 4px 0 0; font-size: 0.92em; color: var(--text-secondary); }
+  .u-wert-rechner .tauwasser--ja { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.5); }
+  .u-wert-rechner .tauwasser--ja strong { color: #f87171; }
+  .u-wert-rechner .tauwasser--nein { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.45); }
+  .u-wert-rechner .tauwasser--nein strong { color: var(--accent-green); }
+  .u-wert-rechner .diagramm { margin: 16px 0; }
+  .u-wert-rechner .diagramm svg { width: 100%; height: auto; display: block; background: rgba(15, 23, 42, 0.5); border-radius: var(--radius-md); }
+  .u-wert-rechner .diagramm figcaption { font-size: 0.85em; color: var(--text-secondary); margin-top: 6px; }
+  .u-wert-rechner .tabelle-wrap { overflow-x: auto; }
+  .u-wert-rechner .schicht-tabelle { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .u-wert-rechner .schicht-tabelle th,
+  .u-wert-rechner .schicht-tabelle td { padding: 6px 8px; border-bottom: 1px solid var(--border-color); text-align: left; }
+  .u-wert-rechner .rechenweg { margin: 12px 0; }
+  .u-wert-rechner .rechenweg summary { cursor: pointer; font-weight: 600; }
+  .u-wert-rechner .ergebnis-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+  .u-wert-rechner #link-status { overflow-wrap: anywhere; }
+
+  @media print {
+    nav, footer, .ad-container, .faq-section, .info-section, .link-anleitung, .info-box, .cookie-banner,
+    .u-wert-rechner .section:first-child .bauteil-wahl { display: none !important; }
+    .u-wert-rechner .schicht-knoepfe, .u-wert-rechner #schicht-neu { display: none !important; }
+    .u-wert-rechner, .u-wert-rechner * { color: #000 !important; background: transparent !important; }
+    .u-wert-rechner .diagramm svg { background: #0f172a !important; }
   }
 </style>

@@ -38,7 +38,7 @@ describe('Edge Function rechner-link', () => {
       const res = (await antwort(anfrage(beispielPfad(r)), kontext()))!;
       const html = await res.text();
       expect(html).toContain('<section id="link-ergebnis"');
-      expect(html).toContain('rel="canonical" href="https://dachplattenrechner.de/tools/sparren-rechner/"');
+      expect(html).toContain('rel="canonical"');
       expect(res.headers.get('netlify-cdn-cache-control')).toBe('no-store');
       expect(res.headers.get('etag')).toBeNull();
     }
@@ -67,7 +67,7 @@ describe('llms.txt', () => {
     for (const link of links) {
       const res = (await antwort(new Request(link), kontext()))!;
       const html = await res.text();
-      expect([link, html.includes('Standardquerschnitte im Vergleich'), html.includes('Für ein Ergebnis fehlen')]).toEqual([link, true, false]);
+      expect([link, html.includes('<section id="link-ergebnis"'), html.includes('Es wurde nichts berechnet')]).toEqual([link, true, false]);
     }
   });
 

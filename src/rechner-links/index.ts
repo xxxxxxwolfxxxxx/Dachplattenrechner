@@ -9,6 +9,17 @@ import {
   liesSparrenLink,
   sparrenLinkHtml,
 } from './sparren.ts';
+import {
+  SCHICHT_FELD,
+  U_WERT_BEISPIEL,
+  U_WERT_FELDER,
+  U_WERT_HINWEIS,
+  U_WERT_PFAD,
+  liesUWertLink,
+  uWertLinkHtml,
+} from './u-wert.ts';
+import { GEWICHT_BEISPIEL, GEWICHT_FELDER, GEWICHT_HINWEIS, GEWICHT_PFAD, gewichtLinkHtml, liesGewichtLink } from './gewicht.ts';
+import { MATERIALIEN, MATERIAL_KATEGORIEN } from '../data/u-wert-materialien.ts';
 import { escapeHtml, type LinkFeld } from './werte.ts';
 
 export const SITE_URL = 'https://dachplattenrechner.de';
@@ -19,7 +30,10 @@ export interface RechnerLink {
   pfad: string;
   titel: string;
   felder: readonly LinkFeld[];
-  beispiel: Readonly<Record<string, string | number>>;
+  /** Beispiel-Parameter in Reihenfolge (Schlüssel dürfen sich wiederholen). */
+  beispiel: readonly (readonly [string, string | number])[];
+  /** Erlaubte Werte, die zu lang für die Parameterliste sind (z. B. Material-Ids). */
+  werteListen?: readonly { titel: string; eintraege: readonly { wert: string; label: string }[] }[];
   /** Was für ein Ergebnis angegeben sein muss. */
   angaben: string;
   /** Pflichthinweis (z. B. Statik), erscheint in Anleitung und llms.txt. */
@@ -36,12 +50,44 @@ export const RECHNER_LINKS: readonly RechnerLink[] = [
     pfad: SPARREN_PFAD,
     titel: 'Sparren-Rechner (Querschnitt und Tragfähigkeit)',
     felder: SPARREN_FELDER,
-    beispiel: SPARREN_BEISPIEL,
+    beispiel: Object.entries(SPARREN_BEISPIEL),
     angaben:
       'Stützweite, Abstand, Neigung, Eindeckung, Schneelastzone und Höhe über NN. Mit querschnittBreite und querschnittHoehe wird zusätzlich dein Querschnitt geprüft, ohne sie nur alle Standardquerschnitte.',
     hinweis: STANDSICHERHEIT_HINWEIS,
     hatRechenwerte: (params) => liesSparrenLink(params).hatRechenwerte,
     ergebnisHtml: sparrenLinkHtml,
+  },
+  {
+    id: 'u-wert',
+    pfad: U_WERT_PFAD,
+    titel: 'U-Wert-Rechner mit Tauwasserprüfung',
+    felder: [...U_WERT_FELDER, SCHICHT_FELD],
+    beispiel: U_WERT_BEISPIEL,
+    angaben:
+      'mindestens eine Schicht (schicht=Material:Dicke in mm, je Schicht ein Parameter, von innen nach außen). Bauteil und Klima sind optional.',
+    hinweis: U_WERT_HINWEIS,
+    werteListen: [
+      {
+        titel: 'Material-Ids für schicht',
+        eintraege: MATERIALIEN.map((m) => ({
+          wert: m.id,
+          label: `${m.name} (λ ${String(m.lambda).replace('.', ',')}, ${MATERIAL_KATEGORIEN[m.kategorie]})`,
+        })),
+      },
+    ],
+    hatRechenwerte: (params) => liesUWertLink(params).hatRechenwerte,
+    ergebnisHtml: uWertLinkHtml,
+  },
+  {
+    id: 'gewicht',
+    pfad: GEWICHT_PFAD,
+    titel: 'Gewicht der Dacheindeckung',
+    felder: GEWICHT_FELDER,
+    beispiel: GEWICHT_BEISPIEL,
+    angaben: 'die Eindeckung. Mit flaeche in m² kommt das Gesamtgewicht dazu, ohne nur der Wert je m².',
+    hinweis: GEWICHT_HINWEIS,
+    hatRechenwerte: (params) => liesGewichtLink(params).hatRechenwerte,
+    ergebnisHtml: gewichtLinkHtml,
   },
 ];
 
@@ -55,7 +101,9 @@ export function rechnerFuerPfad(pfad: string): RechnerLink | undefined {
 
 /** Relativer Beispiel-Link, z. B. /tools/sparren-rechner/?stuetzweite=4.5&… */
 export function beispielPfad(r: RechnerLink): string {
-  return `${r.pfad}?${new URLSearchParams(Object.entries(r.beispiel).map(([k, v]) => [k, String(v)])).toString()}`;
+  // Doppelpunkt bleibt lesbar (schicht=gipskarton:12.5), ist in der Query erlaubt
+  const query = new URLSearchParams(r.beispiel.map(([k, v]) => [k, String(v)])).toString().replace(/%3A/g, ':');
+  return `${r.pfad}?${query}`;
 }
 
 /** Platzhalter in den Seiten, den die Edge Function füllt. */
