@@ -94,6 +94,10 @@ const { showFollowUpTools = true } = Astro.props;
     <span>Gesamtanzahl Bleche:</span>
     <span id="gesamt-bleche">-</span>
   </div>
+  <div class="result-item">
+    <span>Überstand letzte Platte (Verschnitt):</span>
+    <span id="ueberstand">-</span>
+  </div>
 
   <div id="vorschau" style="display: none; margin-top: 25px;">
     <h4 style="color: #ffffff; font-size: 1.2em; margin-bottom: 15px;">Visuelle Vorschau</h4>
@@ -114,17 +118,19 @@ const { showFollowUpTools = true } = Astro.props;
 
   <div id="schnittliste" style="display: none;">
     <h4 style="margin-top: 25px; color: #ffffff; font-size: 1.3em;">Schnittliste (pro Rechteckfläche):</h4>
-    <table class="schnitt-table">
-      <thead>
-        <tr>
-          <th>Platte Nr.</th>
-          <th>Position von links (m)</th>
-          <th>Plattenbreite (m)</th>
-          <th>Benötigte Länge (m)</th>
-        </tr>
-      </thead>
-      <tbody id="schnitt-details"></tbody>
-    </table>
+    <div class="schnitt-scroll">
+      <table class="schnitt-table">
+        <thead>
+          <tr>
+            <th>Platte Nr.</th>
+            <th>Position von links (m)</th>
+            <th>Plattenbreite (m)</th>
+            <th>Benötigte Länge (m)</th>
+          </tr>
+        </thead>
+        <tbody id="schnitt-details"></tbody>
+      </table>
+    </div>
     <div style="margin-top: 15px; font-size: 14px; color: #cbd5e1; text-align: center;">
       <strong>Verlegung:</strong> <span id="verlege-info">Von links nach rechts, Platten verlaufen vertikal (oben → unten)</span>
     </div>
@@ -138,6 +144,20 @@ const { showFollowUpTools = true } = Astro.props;
   </div>
 </div>
 
+<script>
+  // Rechenkern für das klassische Skript /tools-js/rechteck.js bereitstellen und
+  // Werte aus einem Link (?breite=…&hoehe=…) übernehmen. Läuft vor dem klassischen
+  // Skript (beide deferred, Dokumentreihenfolge).
+  import { berechneRechteck } from '../utils/platten/rechteck';
+  import { liesRechteckLink, plattenKonflikte } from '../rechner-links/rechteck';
+  import { uebernehmePlattenLink } from '../rechner-links/platten-seite';
+
+  const w = window as unknown as { dprPlatten?: Record<string, unknown> };
+  w.dprPlatten = { ...w.dprPlatten, berechneRechteck };
+  uebernehmePlattenLink(liesRechteckLink(new URLSearchParams(location.search)), {}, (werte) =>
+    plattenKonflikte(werte, Math.ceil(Number(werte.breite) / Number(werte.deckbreite))),
+  );
+</script>
 <script src="/tools-js/rechteck.js" defer></script>
 
 <style>
@@ -159,4 +179,7 @@ const { showFollowUpTools = true } = Astro.props;
   @media (max-width: 768px) {
     .result-item { flex-direction: column; text-align: left; gap: 2px; }
   }
+  /* Vorschau wird vom Skript mit fester Breite 500 erzeugt, hat aber eine viewBox */
+  :global(#vorschau-svg svg) { max-width: 100%; height: auto; }
+  .schnitt-scroll { overflow-x: auto; }
 </style>

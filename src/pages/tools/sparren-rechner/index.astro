@@ -2,6 +2,7 @@
 import ToolLayout from '../../../layouts/ToolLayout.astro';
 import InfoBox from '../../../components/InfoBox.astro';
 import AdUnit from '../../../components/AdUnit.astro';
+import LinkAnleitung from '../../../components/LinkAnleitung.astro';
 import { EINDECKUNGEN } from '../../../data/eindeckungen';
 import {
   FESTIGKEITSKLASSEN,
@@ -121,6 +122,8 @@ const faq = [
     </p>
   </div>
 
+  <div id="link-ergebnis"></div>
+
   <div class="section" id="eingaben">
     <h2>1. Dach und Last</h2>
     <div class="input-row">
@@ -142,7 +145,7 @@ const faq = [
         <label for="eindeckung">Eindeckung</label>
         <select id="eindeckung">
           {EINDECKUNGEN.map((e) => (
-            <option value={String(e.gewicht)} selected={e.id === 'dachziegel'}>
+            <option value={e.id} selected={e.id === 'dachziegel'}>
               {e.label} – {e.gewicht.toFixed(2).replace('.', ',')} kN/m²
             </option>
           ))}
@@ -308,6 +311,8 @@ const faq = [
     </p>
   </section>
 
+  <LinkAnleitung id="sparren" />
+
   <section class="faq-section" aria-labelledby="faq-heading">
     <h2 id="faq-heading">Häufige Fragen zu Sparren</h2>
     {faq.map((eintrag) => (
@@ -321,11 +326,13 @@ const faq = [
 </ToolLayout>
 
 <script>
+  import { EINDECKUNGEN } from '../../../data/eindeckungen';
+  import { liesSparrenLink, massgebend, prozent, sparrenRechenweg } from '../../../rechner-links/sparren';
+  import { feldTitel } from '../../../rechner-links/werte';
   import {
     berechneSparren,
     pruefeQuerschnitte,
     schneelastSk,
-    schneeFormbeiwert,
     type Ampel,
     type Festigkeitsklasse,
     type Nutzungsklasse,
@@ -338,16 +345,8 @@ const faq = [
     gelb: { symbol: '!', text: 'knapp' },
     rot: { symbol: '✕', text: 'zu schwach' },
   };
-  const NAME_MASSGEBEND: Record<string, string> = {
-    biegung: 'Biegung',
-    schub: 'Schub',
-    durchbiegung: 'Durchbiegung',
-  };
-
   const feld = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
   const zahl = (id: string): number => parseFloat(feld<HTMLInputElement>(id).value.replace(',', '.'));
-  const prozent = (x: number): string => `${Math.round(x * 100)} %`;
-  const dezimal = (x: number, stellen = 2): string => x.toFixed(stellen).replace('.', ',');
 
   function liesEingabe(): SparrenEingabe {
     const zone = feld<HTMLSelectElement>('zone').value as SchneelastZone;
@@ -358,7 +357,7 @@ const faq = [
       neigung: zahl('neigung'),
       breite: zahl('breite'),
       hoehe: zahl('hoehe'),
-      eindeckung: parseFloat(feld<HTMLSelectElement>('eindeckung').value),
+      eindeckung: EINDECKUNGEN.find((e) => e.id === feld<HTMLSelectElement>('eindeckung').value)!.gewicht,
       sk: schneelastSk(zone, hoeheNN),
       festigkeitsklasse: feld<HTMLSelectElement>('klasse').value as Festigkeitsklasse,
       nutzungsklasse: Number(feld<HTMLSelectElement>('nkl').value) as Nutzungsklasse,
@@ -390,29 +389,11 @@ const faq = [
     return zeile;
   }
 
-  function massgebend(a: { biegung: number; schub: number; durchbiegung: number }): string {
-    const [name] = Object.entries(a).reduce((m, e) => (e[1] > m[1] ? e : m));
-    return NAME_MASSGEBEND[name];
-  }
-
   function zeigeFehler(text: string | null): void {
     const box = feld('fehler');
     box.hidden = text === null;
     box.textContent = text ?? '';
     feld('ergebnis').hidden = text !== null;
-  }
-
-  function rechenweg(e: SparrenEingabe, ergebnis: ReturnType<typeof berechneSparren>): string[] {
-    const mu = schneeFormbeiwert(e.neigung);
-    return [
-      `Schneelast am Boden: s_k = ${dezimal(e.sk)} kN/m² (Zone ${feld<HTMLSelectElement>('zone').value}, ${e.hoeheNN} m ü. NN)`,
-      `Formbeiwert: μ₁ = ${dezimal(mu)} bei ${e.neigung}° Dachneigung`,
-      `Schnee senkrecht zur Dachfläche: s = μ₁ · s_k · cos²α = ${dezimal(ergebnis.schneelastDach, 3)} kN/m²`,
-      `Eindeckung: ${dezimal(e.eindeckung)} kN/m² Dachfläche, zusätzlich Eigengewicht des Sparrens`,
-      `Bemessungsmoment: M_Ed = ${dezimal(ergebnis.bemessungsmoment)} kNm, Querkraft V_Ed = ${dezimal(ergebnis.bemessungsquerkraft)} kN`,
-      `Durchbiegung: w_inst = ${dezimal(ergebnis.durchbiegungInst, 1)} mm, w_fin = ${dezimal(ergebnis.durchbiegungFin, 1)} mm (Grenzen L/300 und L/200)`,
-      `Ausnutzung: Biegung ${prozent(ergebnis.ausnutzung.biegung)}, Schub ${prozent(ergebnis.ausnutzung.schub)}, Durchbiegung ${prozent(ergebnis.ausnutzung.durchbiegung)}`,
-    ];
   }
 
   function rechne() {
@@ -455,29 +436,42 @@ const faq = [
     }
 
     const liste = feld('rechenweg');
-    liste.replaceChildren(...rechenweg(eingabe, ergebnis).map((z) => element('li', undefined, z)));
+    liste.replaceChildren(
+      ...sparrenRechenweg(eingabe, feld<HTMLSelectElement>('zone').value, ergebnis).map((z) => element('li', undefined, z)),
+    );
   }
 
-  // Vorbelegung aus der Zonensuche: ?zone=2&hoehe=450&ort=Mayen
+  // Feld-IDs der Seite zu den Link-Parametern (siehe src/rechner-links/sparren.ts)
+  const FELD_ID: Record<string, string> = {
+    stuetzweite: 'stuetzweite',
+    abstand: 'abstand',
+    neigung: 'neigung',
+    eindeckung: 'eindeckung',
+    zone: 'zone',
+    hoehe: 'hoehe-nn',
+    klasse: 'klasse',
+    nkl: 'nkl',
+    querschnittBreite: 'breite',
+    querschnittHoehe: 'hoehe',
+  };
+
+  // Vorbelegung aus dem Link, z. B. aus der Zonensuche: ?zone=2&hoehe=450&ort=Mayen
   function uebernehmeUrlWerte(): void {
-    const q = new URLSearchParams(location.search);
-    const zone = q.get('zone');
-    const zoneFeld = feld<HTMLSelectElement>('zone');
-    if (zone && [...zoneFeld.options].some((o) => o.value === zone)) zoneFeld.value = zone;
-    const hoehe = Number(q.get('hoehe'));
-    if (q.get('hoehe') !== null && Number.isFinite(hoehe) && hoehe >= 0 && hoehe <= 1500) {
-      feld<HTMLInputElement>('hoehe-nn').value = String(Math.round(hoehe));
+    // Das Ergebnis aus dem Server-HTML gilt nur für Abrufer ohne JavaScript, hier rechnet die Seite live
+    document.getElementById('link-ergebnis')?.setAttribute('hidden', '');
+    const link = liesSparrenLink(new URLSearchParams(location.search));
+    if (!link.hatRechenwerte) return;
+    for (const [key, wert] of Object.entries(link.werte)) {
+      const id = FELD_ID[key];
+      if (id && !link.annahmen.some((f) => f.key === key)) feld<HTMLInputElement | HTMLSelectElement>(id).value = String(wert);
     }
-    const neigung = Number(q.get('neigung'));
-    if (q.get('neigung') !== null && Number.isFinite(neigung) && neigung >= 0 && neigung <= 90) {
-      feld<HTMLInputElement>('neigung').value = String(Math.round(neigung));
-    }
-    const ort = q.get('ort')?.trim().slice(0, 80);
-    if (ort && zone) {
-      const hinweis = feld('vorbelegt');
-      hinweis.textContent = `Zone ${zoneFeld.value}${q.get('hoehe') ? `, Höhe ${feld<HTMLInputElement>('hoehe-nn').value} m` : ''}${q.get('neigung') ? `, Neigung ${feld<HTMLInputElement>('neigung').value}°` : ''} für ${ort} aus der Zonensuche übernommen. Du kannst alle Werte ändern.`;
-      hinweis.hidden = false;
-    }
+    const ort = typeof link.werte.ort === 'string' ? ` für ${link.werte.ort}` : '';
+    const offen = [...link.fehlend, ...link.ungueltig.map((u) => u.feld)].map(feldTitel);
+    const hinweis = feld('vorbelegt');
+    hinweis.textContent =
+      `Werte${ort} aus dem Link übernommen. Du kannst alle Werte ändern.` +
+      (offen.length ? ` Nicht im Link oder ungültig, daher Beispielwert: ${offen.join(', ')}.` : '');
+    hinweis.hidden = false;
   }
   uebernehmeUrlWerte();
 

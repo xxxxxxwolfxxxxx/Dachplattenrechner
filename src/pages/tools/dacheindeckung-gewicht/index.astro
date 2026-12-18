@@ -1,6 +1,7 @@
 ---
 import ToolLayout from '../../../layouts/ToolLayout.astro';
 import InfoBox from '../../../components/InfoBox.astro';
+import LinkAnleitung from '../../../components/LinkAnleitung.astro';
 import { EINDECKUNGEN } from '../../../data/eindeckungen';
 
 const kg = (kn: number) => Math.round(kn * 100);
@@ -52,6 +53,25 @@ const faq = [
     </p>
   </div>
 
+  <div id="link-ergebnis"></div>
+
+  <form class="gewicht-rechner" id="gewicht-rechner" aria-labelledby="gewicht-rechner-titel">
+    <h2 id="gewicht-rechner-titel">Gewicht für deine Dachfläche</h2>
+    <div class="gewicht-felder">
+      <label>
+        <span>Eindeckung</span>
+        <select id="g-eindeckung" name="eindeckung">
+          {EINDECKUNGEN.map((e) => <option value={e.id}>{e.label}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>Dachfläche (m², geneigt)</span>
+        <input id="g-flaeche" name="flaeche" type="number" inputmode="decimal" min="0.1" max="10000" step="0.5" placeholder="z. B. 120" />
+      </label>
+    </div>
+    <div class="gewicht-ergebnis" id="g-ergebnis" aria-live="polite"></div>
+  </form>
+
   <div class="tabelle-wrap">
     <table>
       <caption class="sr-only">Eigengewicht von Dacheindeckungen in kg/m² und kN/m²</caption>
@@ -94,6 +114,8 @@ const faq = [
     </ol>
   </section>
 
+  <LinkAnleitung id="gewicht" />
+
   <section class="faq-section" aria-labelledby="faq-heading">
     <h2 id="faq-heading">Häufige Fragen zum Dachgewicht</h2>
     {faq.map((eintrag) => (
@@ -105,6 +127,54 @@ const faq = [
   </section>
 </ToolLayout>
 
+<script>
+  import { berechneEindeckungsgewicht, gewichtZeilen, liesGewichtLink, FLAECHE_M2 } from '../../../rechner-links/gewicht';
+
+  const auswahl = document.getElementById('g-eindeckung') as HTMLSelectElement;
+  const flaeche = document.getElementById('g-flaeche') as HTMLInputElement;
+  const ausgabe = document.getElementById('g-ergebnis') as HTMLElement;
+
+  function rechne(): void {
+    const text = flaeche.value.trim().replace(',', '.');
+    const zahl = text === '' ? null : Number(text);
+    const gueltig = zahl === null || (Number.isFinite(zahl) && zahl >= FLAECHE_M2.min && zahl <= FLAECHE_M2.max);
+    const ergebnis = berechneEindeckungsgewicht(auswahl.value, gueltig ? zahl : null);
+    if (!ergebnis) return;
+    const [erste, ...rest] = gewichtZeilen(ergebnis);
+    const kopf = document.createElement('p');
+    const stark = document.createElement('strong');
+    stark.textContent = erste;
+    kopf.append(stark);
+    const teile: HTMLElement[] = [kopf];
+    for (const zeile of rest) {
+      const p = document.createElement('p');
+      p.textContent = zeile;
+      teile.push(p);
+    }
+    if (!gueltig) {
+      const fehler = document.createElement('p');
+      fehler.className = 'gewicht-fehler';
+      fehler.textContent = `Die Fläche muss zwischen 0,1 und ${FLAECHE_M2.max.toLocaleString('de-DE')} m² liegen.`;
+      teile.push(fehler);
+    }
+    ausgabe.replaceChildren(...teile);
+  }
+
+  function uebernehmeLink(): void {
+    document.getElementById('link-ergebnis')?.setAttribute('hidden', '');
+    const link = liesGewichtLink(new URLSearchParams(location.search));
+    if (!link.hatRechenwerte) return;
+    if (typeof link.werte.eindeckung === 'string') auswahl.value = link.werte.eindeckung;
+    if (typeof link.werte.flaeche === 'number') flaeche.value = String(link.werte.flaeche);
+  }
+
+  auswahl.addEventListener('change', rechne);
+  flaeche.addEventListener('input', rechne);
+  document.getElementById('gewicht-rechner')?.addEventListener('submit', (e) => e.preventDefault());
+  uebernehmeLink();
+  rechne();
+</script>
+
 <style>
   .intro h1 { color: var(--accent-blue); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); margin: 0 0 12px; }
   .lead { color: var(--text-secondary); font-size: 1.05em; line-height: 1.6; max-width: 66ch; margin: 0 0 24px; }
@@ -114,6 +184,36 @@ const faq = [
   th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-color); }
   thead th { color: var(--accent-blue); font-weight: 600; }
   tbody th { font-weight: 600; }
+  .gewicht-rechner {
+    background: var(--gradient-surface);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-blue);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin: 0 0 24px;
+  }
+  .gewicht-rechner h2 { color: var(--accent-blue); font-size: 1.2rem; margin: 0 0 14px; }
+  .gewicht-felder { display: flex; flex-wrap: wrap; gap: 14px; }
+  .gewicht-felder label { display: grid; gap: 6px; flex: 1 1 220px; min-width: 0; font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); }
+  .gewicht-felder select,
+  .gewicht-felder input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 400;
+    transition: border-color var(--transition-fast);
+  }
+  .gewicht-felder select:focus-visible,
+  .gewicht-felder input:focus-visible { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15); }
+  .gewicht-ergebnis { margin-top: 16px; line-height: 1.6; color: var(--text-secondary); }
+  .gewicht-ergebnis p { margin: 0 0 6px; }
+  .gewicht-ergebnis strong { color: var(--text-primary); font-size: 1.05rem; }
+  .gewicht-fehler { color: #f87171; }
   .info-section { margin: 32px 0; line-height: 1.7; }
   .info-section h2 { color: var(--accent-blue); margin-bottom: 12px; }
   .info-section ol { padding-left: 20px; }

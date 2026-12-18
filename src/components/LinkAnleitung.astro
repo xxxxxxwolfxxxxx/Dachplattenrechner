@@ -1,0 +1,161 @@
+---
+// Kurze, sichtbare Anleitung: Rechnung als Link teilen. Daten aus src/rechner-links (auch Quelle für /llms.txt).
+// Enthält außerdem die Stile für den Ergebnis-Abschnitt, den die Edge Function bei Links mit Werten einsetzt.
+import { RECHNER_LINKS, SITE_URL, beispielPfad } from '../rechner-links/index';
+import { feldTitel } from '../rechner-links/werte';
+
+interface Props {
+  id: string;
+}
+
+const rechner = RECHNER_LINKS.find((r) => r.id === Astro.props.id);
+if (!rechner) throw new Error(`Kein Rechner-Link mit id ${Astro.props.id}`);
+const pfad = beispielPfad(rechner);
+
+function erlaubt(feld: (typeof rechner.felder)[number]): string {
+  if (feld.art === 'zahl') return `${String(feld.min).replace('.', ',')} bis ${String(feld.max).replace('.', ',')}`;
+  if (feld.art === 'auswahl') return feld.optionen.map((o) => o.wert).join(', ');
+  return 'freier Text, nur zur Anzeige';
+}
+---
+
+<section class="link-anleitung" aria-labelledby="link-anleitung-titel">
+  <h2 id="link-anleitung-titel">Rechnung als Link teilen</h2>
+  <p>
+    Schreib die Werte in die Adresse. Wer den Link öffnet, sieht die Felder ausgefüllt und das Ergebnis, auch
+    Programme und KI-Assistenten ohne JavaScript. Dezimalkomma oder Punkt sind egal. Nötig: {rechner.angaben}
+  </p>
+  <a class="link-anleitung-beispiel" href={pfad}>{SITE_URL}{pfad}</a>
+  <details>
+    <summary>Alle Parameter</summary>
+    <dl>
+      {rechner.felder.map((feld) => (
+        <div>
+          <dt><code>{feld.key}</code></dt>
+          <dd>
+            {feldTitel(feld)}: {erlaubt(feld)}
+            {feld.art !== 'text' && feld.pflicht ? ' (Pflicht)' : ''}
+            {feld.art !== 'text' && feld.standard !== undefined ? ` (ohne Angabe ${feld.standard})` : ''}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+  {rechner.werteListen?.map((liste) => (
+    <details>
+      <summary>{liste.titel}</summary>
+      <dl>
+        {liste.eintraege.map((e) => (
+          <div>
+            <dt><code>{e.wert}</code></dt>
+            <dd>{e.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  ))}
+  {rechner.hinweis && <p class="link-anleitung-hinweis">{rechner.hinweis}</p>}
+</section>
+
+<style is:global>
+  .link-hinweis {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    border-left: 3px solid var(--accent-blue);
+    padding: 6px 12px;
+    margin: 0 0 16px;
+  }
+  .link-anleitung,
+  .link-ergebnis {
+    background: rgba(14, 165, 233, 0.06);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin: 28px 0;
+    line-height: 1.6;
+  }
+  .link-anleitung h2,
+  .link-ergebnis h2 {
+    color: var(--accent-blue);
+    font-size: 1.25rem;
+    margin: 0 0 10px;
+  }
+  .link-ergebnis h3 {
+    font-size: 1.05rem;
+    margin: 18px 0 8px;
+  }
+  .link-ergebnis ul {
+    padding-left: 20px;
+  }
+  .link-ergebnis-tabelle {
+    overflow-x: auto;
+  }
+  .link-ergebnis table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95em;
+  }
+  .link-ergebnis th,
+  .link-ergebnis td {
+    border-bottom: 1px solid var(--border-color);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .link-ergebnis-fehler {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    border-radius: var(--radius-md);
+    padding: 8px 16px;
+    margin: 12px 0;
+  }
+  .link-anleitung-beispiel {
+    display: block;
+    margin: 12px 0;
+    padding: 10px 14px;
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    border-radius: var(--radius-md);
+    background: rgba(14, 165, 233, 0.08);
+    color: var(--accent-blue);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
+  }
+  .link-anleitung-beispiel:hover,
+  .link-anleitung-beispiel:focus-visible {
+    background: rgba(14, 165, 233, 0.16);
+    border-color: var(--accent-blue);
+    text-decoration: underline;
+  }
+  .link-anleitung details + details {
+    margin-top: 8px;
+  }
+  .link-anleitung summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .link-anleitung dl {
+    margin: 10px 0 0;
+    display: grid;
+    gap: 6px;
+  }
+  .link-anleitung dl > div {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .link-anleitung dt code {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .link-anleitung dd {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+  .link-anleitung-hinweis,
+  .link-ergebnis-hinweis {
+    font-size: 0.9em;
+    color: var(--text-secondary);
+  }
+</style>

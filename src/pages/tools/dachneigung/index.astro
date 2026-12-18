@@ -1,6 +1,7 @@
 ---
 import ToolLayout from '../../../layouts/ToolLayout.astro';
 import InfoBox from '../../../components/InfoBox.astro';
+import LinkAnleitung from '../../../components/LinkAnleitung.astro';
 import { BLECHTYPEN } from '../../../data/blechtypen';
 import { neigungstabelle } from '../../../utils/dachneigung';
 
@@ -66,6 +67,8 @@ const faq = [
       </p>
     </div>
 
+    <div id="link-ergebnis"></div>
+
     <div class="section">
       <h2>Was weißt du über dein Dach?</h2>
       <div class="input-row">
@@ -98,6 +101,7 @@ const faq = [
           <input type="number" id="breite-optional" step="0.05" min="0" placeholder="z. B. 4" inputmode="decimal" />
         </div>
       </div>
+      <p class="hint" id="vorbelegt" hidden></p>
       <p class="hint">
         Bei einem Satteldach ist die Breite die halbe Gebäudebreite bis zum First. So misst du den Winkel:
         <a href="/ratgeber/blechdach/winkel-messen/">Winkel messen im Ratgeber</a>.
@@ -187,6 +191,8 @@ const faq = [
       </p>
     </InfoBox>
 
+    <LinkAnleitung id="dachneigung" />
+
     <section class="faq-section" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Häufige Fragen zur Dachneigung</h2>
       {faq.map((eintrag) => (
@@ -211,6 +217,7 @@ const faq = [
 
 <script>
   import { berechneNeigung, einordnung, type NeigungEingabe } from '../../../utils/dachneigung';
+  import { liesDachneigungLink } from '../../../rechner-links/dachneigung';
 
   const zahlFormat = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
   const zahl2Format = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
@@ -289,6 +296,30 @@ const faq = [
     feld.addEventListener('input', berechnen);
   });
 
+  /** Werte aus einem Link (?grad=… / ?prozent=… / ?hoehe=…&breite=…) in die Felder übernehmen. */
+  function uebernehmeLink(): void {
+    document.getElementById('link-ergebnis')?.setAttribute('hidden', '');
+    const link = liesDachneigungLink(new URLSearchParams(location.search));
+    if (!link.hatRechenwerte) return;
+    const hinweis = el('vorbelegt');
+    if (link.eingabe) {
+      art.value = link.eingabe.art;
+      if (link.eingabe.art === 'massen') {
+        el<HTMLInputElement>('hoehe').value = String(link.eingabe.hoehe);
+        el<HTMLInputElement>('breite').value = String(link.eingabe.breite);
+      } else {
+        el<HTMLInputElement>(link.eingabe.art).value = String(link.eingabe.wert);
+        if (link.breiteZusatz !== null) el<HTMLInputElement>('breite-optional').value = String(link.breiteZusatz);
+      }
+      hinweis.textContent = 'Werte aus dem Link übernommen. Du kannst alle Werte ändern.';
+    } else {
+      const gruende = [...link.ungueltig.map((u) => `${u.feld.key}: ${u.grund}`), ...(link.konflikt ? [link.konflikt.replace(/\.$/, '')] : [])];
+      hinweis.textContent = `Werte aus dem Link nicht übernommen (${gruende.join('; ')}). Es gelten die Beispielwerte.`;
+    }
+    hinweis.hidden = false;
+  }
+
+  uebernehmeLink();
   zeigeFelder();
   berechnen();
 </script>
@@ -297,7 +328,7 @@ const faq = [
   .intro h1 { color: var(--accent-blue); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); margin: 0 0 12px; }
   .lead { color: var(--text-secondary); font-size: 1.05em; line-height: 1.6; max-width: 66ch; margin: 0 0 24px; }
   /* Globale Layout-Klassen setzen display und überschreiben sonst das hidden-Attribut */
-  .input-group[hidden], .werte div[hidden], .fehler[hidden], .results[hidden] { display: none; }
+  .input-group[hidden], .werte div[hidden], .fehler[hidden], .results[hidden], .hint[hidden] { display: none; }
   .input-group { min-width: 0; }
   .input-group select, .input-group input { width: 100%; max-width: 100%; box-sizing: border-box; }
   .hint { color: var(--text-secondary); font-size: 0.9rem; margin: 8px 0 0; }
